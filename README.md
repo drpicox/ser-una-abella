@@ -16,6 +16,8 @@ Web del llibre **«Ser una abella. Estratègies i exercicis per endreçar el teu
 | `404.html` | La pàgina per a adreces que no existeixen |
 | `vella/` | La web anterior, tal com era abans d'aquests canvis, per comparar-la amb la nova (vegeu més avall) |
 | `v2/`, `v3/` | Dues propostes anteriors de portada, congelades: fan servir els fitxers de `vella/` |
+| `cataleg/` | Una pàgina per a la Gemma amb tot el que pot provar: la web nova i la vella, els set nivells, les variants i les portades del llibre |
+| `portades/` | Les propostes de portada del llibre (es generen al seu propi projecte, fora d'aquest repo) |
 | `assets/css/site.css` | Tots els estils |
 | `assets/js/rusc-engine.js` | Les regles del joc i el solucionador |
 | `assets/js/rusc-levels.js` | Els set nivells, amb tres taulers cadascun (generat, no s'edita a mà) |
@@ -36,6 +38,8 @@ node tools/build.mjs
 ```
 
 Això torna a escriure les sis pàgines, el `404.html`, el `sitemap.xml` i el `robots.txt`. Les pàgines no s'editen a mà: es tornarien a sobreescriure.
+
+Les adreces dels estils, del joc, de les icones i de les imatges per compartir porten una empremta del contingut (`site.css?v=…`). GitHub Pages deixa que el navegador guardi cada fitxer deu minuts, i sense l'empremta una pàgina nova podria sortir amb els estils o el joc d'abans. Per això, després de canviar `site.css` o algun `.js`, cal tornar a executar `node tools/build.mjs`, encara que no hagis tocat cap text.
 
 Els textos del joc són a `assets/js/rusc.js`, a l'objecte `WORDS`: els noms dels nivells, les explicacions i, a `cards`, el missatge del llibre que surt després de cada nivell.
 
@@ -67,6 +71,8 @@ En guanyar, les peces fan una reverència, al voltant del rusc surten flors dels
 
 Es juga amb el ratolí (arrossegant), amb el dit (tocant la cosa i després la cel·la) i amb el teclat (fletxes, Retorn, Esc, Z per desfer i R per tornar a començar). El progrés es desa al navegador.
 
+Una adreça pot obrir un nivell: `joc/?nivell=3` obre el tercer i desbloqueja els d'abans. El catàleg ho fa servir per anar directament a cada nivell.
+
 Per tornar a fer els taulers (triga uns minuts):
 
 ```sh
@@ -83,7 +89,9 @@ La carpeta `vella/` és una còpia de la web tal com era abans de fer-la nova (e
 - La nova: <https://david-rodenas.com/ser-una-abella/>
 - La vella: <https://david-rodenas.com/ser-una-abella/vella/> (i `vella/es/`, `vella/en/`, `vella/joc/`)
 
-És una còpia congelada: les pàgines, els estils, el joc antic i les seves imatges, tot a dins de `vella/`. No es genera amb cap script (les eines que la feien són a la història de git, al mateix commit) i no surt al `sitemap.xml`. Les propostes `v2/` i `v3/` també en fan servir els fitxers. Quan ja no calgui comparar, es pot esborrar `vella/` juntament amb `v2/` i `v3/`.
+És una còpia congelada: les pàgines, els estils, el joc antic i les seves imatges, tot a dins de `vella/`. No es genera amb cap script (les eines que la feien són a la història de git, al mateix commit) i no surt al `sitemap.xml`. Les propostes `v2/` i `v3/` també en fan servir els fitxers. Quan ja no calgui comparar, es pot esborrar `vella/` juntament amb `v2/`, `v3/` i `cataleg/`.
+
+El catàleg, <https://david-rodenas.com/ser-una-abella/cataleg/>, recull en una pàgina tot el que la Gemma pot provar: la web nova i la vella en els tres idiomes, cada nivell del joc, les variants `v2/` i `v3/` i les portades del llibre. Porta els estils a dins, perquè cap canvi del CSS de la web l'espatlli. Les imatges de `cataleg/img/` són captures del 8 de desembre de 2026: si la web canvia molt, cal tornar-les a fer.
 
 ## El butlletí
 
@@ -97,12 +105,13 @@ NEWSLETTER_URL=https://… NEWSLETTER_FIELD=email node tools/build.mjs
 
 Quan el domini funcioni (vegeu la secció següent):
 
-1. Crea un fitxer `CNAME` a l'arrel amb una sola línia: `www.ser-una-abella.cat`
-2. Genera les pàgines per al domini definitiu, que ja es poden indexar als cercadors (si ja hi ha servei de butlletins, afegeix-hi també `NEWSLETTER_URL` i `NEWSLETTER_FIELD`):
+1. Esborra les carpetes de prova que ja no calguin: `cataleg/`, `vella/`, `v2/`, `v3/` i `portades/`.
+2. Crea un fitxer `CNAME` a l'arrel amb una sola línia: `www.ser-una-abella.cat`
+3. Genera les pàgines per al domini definitiu, que ja es poden indexar als cercadors (si ja hi ha servei de butlletins, afegeix-hi també `NEWSLETTER_URL` i `NEWSLETTER_FIELD`):
    ```sh
    SITE_URL=https://www.ser-una-abella.cat/ PREVIEW=0 node tools/build.mjs
    ```
-3. Puja els canvis. A GitHub, a **Settings → Pages → Custom domain**, escriu `www.ser-una-abella.cat`, desa i, quan GitHub hagi comprovat el domini, marca **Enforce HTTPS**.
+4. Puja els canvis. A GitHub, a **Settings → Pages → Custom domain**, escriu `www.ser-una-abella.cat`, desa i, quan GitHub hagi comprovat el domini, marca **Enforce HTTPS**.
 
 Mentre `PREVIEW` no sigui `0`, les pàgines demanen als cercadors que no les indexin, perquè la previsualització no competeixi amb el domini bo.
 

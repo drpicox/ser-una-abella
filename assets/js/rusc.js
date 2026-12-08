@@ -226,6 +226,22 @@ function save() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(memory)); } catch (_) { /* private mode */ }
 }
 
+// An address can open a level: joc/?nivell=3 (1 to 7) opens it and unlocks the ones
+// before it. The catalogue links each level this way. The address then drops the
+// number, so a reload stays on the level being played.
+{
+  const query = new URLSearchParams(location.search);
+  const n = Number(query.get("nivell"));
+  if (Number.isInteger(n) && n >= 1 && n <= LEVELS.length) {
+    memory.reached = Math.max(memory.reached, n - 1);
+    memory.level = n - 1;
+    save();
+    query.delete("nivell");
+    const rest = query.toString();
+    window.history.replaceState(window.history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);   // `history` here is the undo list
+  }
+}
+
 /* ── 4. Sound ─────────────────────────────────────────────────
    Synthesised on the spot, no audio files, and soft: a wooden tock
    to put things down, a marimba chord when three fold into one, and

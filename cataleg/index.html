@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catàleg de «Ser una abella»</title>
+<meta name="description" content="La web nova, la d'abans i totes les propostes de «Ser una abella», per provar-les i comparar-les.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2BD4E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- A page to try everything, made for Gemma. It has its own styles inside, so
+     changes to the site's CSS never break it. Remove it, with vella/, v2/, v3/
+     and portades/, before the site moves to its own domain. -->
+<style>
+@font-face { font-family: "Fira Sans Extra Condensed"; font-weight: 600; font-display: swap; src: url("../assets/fonts/fira-sans-extra-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans Extra Condensed"; font-weight: 700; font-display: swap; src: url("../assets/fonts/fira-sans-extra-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans Extra Condensed"; font-weight: 800; font-display: swap; src: url("../assets/fonts/fira-sans-extra-condensed-800.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-weight: 400 600; font-style: normal; font-display: swap; src: url("../assets/fonts/literata.woff2") format("woff2"); }
+
+:root {
+  --mel: #F2BD4E; --mel-clara: #F9DC94; --ambre: #D9961F;
+  --negre: #1C1710; --negre-2: #2B2215;
+  --cera: #FFF4D6; --cera-suau: #E8D9B3; --tinta-suau: #5B4A33;
+  --display: "Fira Sans Extra Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --text: "Literata", Georgia, "Times New Roman", serif;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --comb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 52 90'%3E%3Cpath d='M0 15 26 0l26 15v30L26 60 0 45zM26 60v30' fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--negre); color: var(--negre); font: 400 1.0625rem/1.6 var(--text); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--negre); outline-offset: 3px; }
+.band--black :focus-visible, .foot :focus-visible { outline-color: var(--mel); }
+.wrap { width: min(100% - 2 * var(--gutter), 1160px); margin-inline: auto; }
+
+h1, h2, h3 { margin: 0; font-family: var(--display); line-height: 1.02; }
+h1 { font-weight: 800; font-size: clamp(3rem, 9vw, 5.75rem); letter-spacing: -0.01em; max-width: 12ch; }
+h2 { font-weight: 800; font-size: clamp(2.3rem, 5.5vw, 3.6rem); }
+h3 { font-weight: 700; font-size: clamp(1.5rem, 3vw, 1.95rem); margin-top: clamp(3rem, 6vw, 4.25rem); }
+p { margin: 0.85rem 0 0; max-width: 62ch; }
+
+/* The top: honey and comb, like the site's. */
+.top { background: var(--mel) var(--comb); background-size: 52px 90px; padding: 1.25rem 0 clamp(3rem, 7vw, 4.75rem); }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; font: 800 1.15rem/1 var(--display); text-transform: uppercase; text-decoration: none; letter-spacing: 0.02em; }
+.brand img { width: 2.4rem; }
+.top h1 { margin-top: clamp(2rem, 6vw, 3.5rem); }
+.lead { font-size: clamp(1.12rem, 2.2vw, 1.3rem); }
+.toc { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+.toc a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 2px solid var(--negre); border-radius: 999px; font: 700 1.1rem/1 var(--display); text-decoration: none; }
+.toc a:hover { background: var(--negre); color: var(--mel); }
+
+.band { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.band--black { background: var(--negre); color: var(--cera); }
+.band--black h2, .band--black h3 { color: var(--mel); }
+.band--wax { background: var(--cera); }
+.band--honey { background: var(--mel) var(--comb); background-size: 52px 90px; }
+
+.btn { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.7rem 1.4rem; border-radius: 999px; font: 700 1.2rem/1 var(--display); text-decoration: none; }
+.btn--honey { background: var(--mel); color: var(--negre); }
+.btn--honey:hover { background: var(--mel-clara); }
+.btn--ink { background: var(--negre); color: var(--mel); }
+.btn--ink:hover { background: var(--negre-2); }
+.actions { margin-top: 1.6rem; }
+.also { color: var(--tinta-suau); }
+.also a { color: var(--negre); font-weight: 600; }
+.band--black .also { color: var(--cera-suau); }
+.band--black .also a { color: var(--mel); }
+
+/* A version: words on one side, the computer and the phone on the other. */
+.feature { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .feature { grid-template-columns: 5fr 7fr; gap: 3.5rem; } }
+.shots { position: relative; margin: 0; padding: 0 13% 7% 0; }
+.shots__wide { border-radius: 10px; box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.6); }
+.shots__phone { position: absolute; right: 0; bottom: 0; width: 27%; border: 5px solid var(--negre); border-radius: 20px; box-shadow: 0 0 0 2px var(--mel), 0 22px 40px -14px rgba(0, 0, 0, 0.6); }
+
+/* The seven levels. */
+.levels { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 1rem; }
+.levels a { display: block; height: 100%; padding: 0.55rem 0.55rem 0.85rem; border-radius: 16px; background: var(--negre-2); text-decoration: none; }
+.levels a:hover { background: #3A2E1C; }
+.levels img { width: 100%; aspect-ratio: 1; border-radius: 11px; }
+.levels__label { display: flex; align-items: center; gap: 0.55rem; margin-top: 0.7rem; }
+.levels__n { flex: none; display: grid; place-items: center; width: 1.85rem; height: 2.1rem; clip-path: var(--hex); background: var(--mel); color: var(--negre); font: 800 1.05rem/1 var(--display); }
+.levels__name { font: 600 1.12rem/1.1 var(--display); color: var(--cera); }
+
+.share { display: grid; gap: 1.25rem 2rem; align-items: center; margin-top: clamp(3rem, 6vw, 4.25rem); }
+@media (min-width: 720px) { .share { grid-template-columns: minmax(0, 440px) 1fr; } }
+.share img { border-radius: 10px; }
+.share h3 { margin-top: 0; }
+
+/* The two older variants. */
+.variants { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 2rem; }
+@media (min-width: 720px) { .variants { grid-template-columns: 1fr 1fr; } }
+.variants a { display: block; text-decoration: none; }
+.variants img { border-radius: 10px; box-shadow: 0 18px 36px -20px rgba(28, 23, 16, 0.55); }
+.variants strong { display: block; margin-top: 1rem; font: 700 1.45rem/1.1 var(--display); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.variants a:hover strong { text-decoration-color: var(--ambre); }
+.variants span { display: block; margin-top: 0.35rem; max-width: 46ch; }
+
+/* The covers. */
+.covers { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.5rem 1.2rem; }
+.covers a { display: block; text-decoration: none; }
+.covers img { width: 100%; aspect-ratio: 5 / 8; border-radius: 2px 6px 6px 2px; box-shadow: 0 12px 24px -12px rgba(28, 23, 16, 0.7); }
+.covers span { display: block; margin-top: 0.6rem; font: 600 1.05rem/1.15 var(--display); }
+.covers b { font-weight: 800; margin-right: 0.3rem; }
+.covers a:hover span { text-decoration: underline; }
+.note { font-size: 0.95rem; color: var(--tinta-suau); }
+
+.foot { padding: 2rem 0 2.5rem; color: var(--cera-suau); font-size: 0.95rem; }
+.foot p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/abella-groga.webp" alt="" width="300" height="303"><span>Ser una abella</span></a>
+    <h1>Tot el que pots provar</h1>
+    <p class="lead">La web nova que vas demanar, la d'abans per comparar-les i les altres propostes, tot en una pàgina. Prova-ho a l'ordinador i al mòbil.</p>
+    <nav class="toc" aria-label="En aquesta pàgina">
+      <a href="#nova">La web nova</a>
+      <a href="#vella">La web d'abans</a>
+      <a href="#portades">Portades del llibre</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="band band--black" id="nova" aria-labelledby="nova-t">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <h2 id="nova-t">La web nova</h2>
+          <p>La que vas demanar al correu: negre i groc, amb els textos de la pàgina d'Amazon i les il·lustracions de la Mariona. A dalt de tot hi ha el joc.</p>
+          <p class="actions"><a class="btn btn--honey" href="../">Obre la web nova</a></p>
+          <p class="also">També <a href="../es/">en castellà</a> i <a href="../en/">en anglès</a>, i <a href="../joc/">el joc sol</a>, a pantalla completa.</p>
+        </div>
+        <figure class="shots">
+          <img class="shots__wide" src="img/nova.webp" width="960" height="600" alt="La web nova a l'ordinador: el títol a l'esquerra i el joc a la dreta.">
+          <img class="shots__phone" src="img/nova-mobil.webp" width="360" height="779" alt="La web nova al mòbil, amb el joc a tota l'amplada.">
+        </figure>
+      </div>
+
+      <h3>Els set nivells</h3>
+      <p>Cada nivell és una estança de la casa, amb les seves coses i els seus colors. Quan n'endreces un, surt una targeta amb una idea del llibre. Toca un tauler per anar directament a aquell nivell.</p>
+      <ol class="levels">
+        <li><a href="../joc/?nivell=1"><img src="img/nivell-1.webp" width="320" height="320" alt="" loading="lazy"><span class="levels__label"><span class="levels__n">1</span><span class="levels__name">Roba</span></span></a></li>
+        <li><a href="../joc/?nivell=2"><img src="img/nivell-2.webp" width="320" height="320" alt="" loading="lazy"><span class="levels__label"><span class="levels__n">2</span><span class="levels__name">Abrics, sabates i complements</span></span></a></li>
+        <li><a href="../joc/?nivell=3"><img src="img/nivell-3.webp" width="320" height="320" alt="" loading="lazy"><span class="levels__label"><span class="levels__n">3</span><span class="levels__name">Bany</span></span></a></li>
+        <li><a href="../joc/?nivell=4"><img src="img/nivell-4.webp" width="320" height="320" alt="" loading="lazy"><span class="levels__label"><span class="levels__n">4</span><span class="levels__name">Cuina</span></span></a></li>
+        <li><a href="../joc/?nivell=5"><img src="img/nivell-5.webp" width="320" height="320" alt="" loading="lazy"><span class="levels__label"><span class="levels__n">5</span><span class="levels__name">Documents i llibres</span></span></a></li>
+        <li><a href="../joc/?nivell=6"><img src="img/nivell-6.webp" width="320" height="320" alt="" loading="lazy"><span class="levels__label"><span class="levels__n">6</span><span class="levels__name">Objectes personals</span></span></a></li>
+        <li><a href="../joc/?nivell=7"><img src="img/nivell-7.webp" width="320" height="320" alt="" loading="lazy"><span class="levels__label"><span class="levels__n">7</span><span class="levels__name">Decoració</span></span></a></li>
+      </ol>
+
+      <div class="share">
+        <img src="img/compartir.webp" width="600" height="315" loading="lazy" alt="La imatge de l'enllaç: l'abella de la Mariona, el títol i la coberta del llibre sobre el rusc groc.">
+        <div>
+          <h3>Quan es comparteix l'enllaç</h3>
+          <p>Així surt la web nova quan algú n'envia l'enllaç per WhatsApp o el comparteix a les xarxes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--wax" id="vella" aria-labelledby="vella-t">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <h2 id="vella-t">La web d'abans</h2>
+          <p>La que hi havia fins ara, tal com era, per poder-les comparar.</p>
+          <p class="actions"><a class="btn btn--ink" href="../vella/">Obre la web d'abans</a></p>
+          <p class="also">També <a href="../vella/es/">en castellà</a> i <a href="../vella/en/">en anglès</a>, i <a href="../vella/joc/">el joc d'abans sol</a>.</p>
+        </div>
+        <figure class="shots">
+          <img class="shots__wide" src="img/vella.webp" width="960" height="600" loading="lazy" alt="La web d'abans a l'ordinador.">
+          <img class="shots__phone" src="img/vella-mobil.webp" width="360" height="779" loading="lazy" alt="La web d'abans al mòbil.">
+        </figure>
+      </div>
+
+      <h3>Dues variants de la web d'abans</h3>
+      <p>Es van provar abans del teu correu, amb el joc d'abans. Només són en català.</p>
+      <ul class="variants">
+        <li><a href="../v2/"><img src="img/v2.webp" width="960" height="600" alt="" loading="lazy"><strong>v2, «Respira»</strong><span>Més aire: ocupa tota l'amplada, amb lletra més gran i una imatge a cada secció.</span></a></li>
+        <li><a href="../v3/"><img src="img/v3.webp" width="960" height="600" alt="" loading="lazy"><strong>v3, «El joc, integrat»</strong><span>La pàgina parla amb el joc: les idees del llibre s'obren a mesura que endreces.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--honey" id="portades" aria-labelledby="portades-t">
+    <div class="wrap">
+      <h2 id="portades-t">Portades del llibre</h2>
+      <p>Sis portades noves i cinc maneres de millorar la d'ara. A la pàgina de les propostes hi ha el perquè de cadascuna i una recomanació.</p>
+      <p class="actions"><a class="btn btn--ink" href="../portades/">Llegeix les propostes</a></p>
+
+      <h3>Sis portades noves</h3>
+      <ul class="covers">
+        <li><a href="../portades/img/A-rusc-ca.jpg"><img src="img/portada-A.webp" width="300" height="480" alt="" loading="lazy"><span><b>A</b>Del caos a l'ordre</span></a></li>
+        <li><a href="../portades/img/B-calaix-ca.jpg"><img src="img/portada-B.webp" width="300" height="480" alt="" loading="lazy"><span><b>B</b>El calaix</span></a></li>
+        <li><a href="../portades/img/C-casa-ca.jpg"><img src="img/portada-C.webp" width="300" height="480" alt="" loading="lazy"><span><b>C</b>La casa-rusc</span></a></li>
+        <li><a href="../portades/img/D-cella-ca.jpg"><img src="img/portada-D.webp" width="300" height="480" alt="" loading="lazy"><span><b>D</b>Una cel·la</span></a></li>
+        <li><a href="../portades/img/E-abans-despres-ca.jpg"><img src="img/portada-E.webp" width="300" height="480" alt="" loading="lazy"><span><b>E</b>Abans i després</span></a></li>
+        <li><a href="../portades/img/F-abella-ca.jpg"><img src="img/portada-F.webp" width="300" height="480" alt="" loading="lazy"><span><b>F</b>L'abella feinera</span></a></li>
+      </ul>
+
+      <h3>La d'ara, millorada</h3>
+      <ul class="covers">
+        <li><a href="../portades/img/R1-afinada-ca.jpg"><img src="img/portada-R1.webp" width="300" height="480" alt="" loading="lazy"><span><b>R1</b>L'actual, afinada</span></a></li>
+        <li><a href="../portades/img/R2-prestatgeria-ca.jpg"><img src="img/portada-R2.webp" width="300" height="480" alt="" loading="lazy"><span><b>R2</b>Amb la prestatgeria de l'A</span></a></li>
+        <li><a href="../portades/img/R3-jo-no-ca.jpg"><img src="img/portada-R3.webp" width="300" height="480" alt="" loading="lazy"><span><b>R3</b>Amb la frase de l'E</span></a></li>
+        <li><a href="../portades/img/R4-negre-ca.jpg"><img src="img/portada-R4.webp" width="300" height="480" alt="" loading="lazy"><span><b>R4</b>L'actual en negre</span></a></li>
+        <li><a href="../portades/img/R5-casa-ca.jpg"><img src="img/portada-R5.webp" width="300" height="480" alt="" loading="lazy"><span><b>R5</b>Amb la casa de la C</span></a></li>
+      </ul>
+      <p class="note">Toca una portada per veure-la gran.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p>Pàgina de proves: no surt als cercadors i la web no hi enllaça.</p></div>
+</footer>
+
+</body>
+</html>

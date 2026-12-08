@@ -14,7 +14,8 @@
 // book's page on Amazon, and the headings of the book. The page tells what the
 // book is about without telling what each section says.
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -22,6 +23,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = (process.env.SITE_URL || "https://david-rodenas.com/ser-una-abella/").replace(/\/?$/, "/");
 const PREVIEW = process.env.PREVIEW !== "0";
 const YEAR = 2026;
+
+// A file's address with a fingerprint of what it holds: assets/css/site.css?v=1a2b3c4d5e.
+// GitHub Pages lets browsers keep every file for 10 minutes, so after a change a
+// reload could bring the new page with the old styles or the old game. A new
+// fingerprint is a new address, and the browser has to fetch it.
+const fp = (file) => `${file}?v=${createHash("sha256").update(readFileSync(join(ROOT, file))).digest("hex").slice(0, 10)}`;
 
 const AMAZON = {
   caPaper: "https://www.amazon.es/dp/B0DRSQVJCK",
@@ -282,7 +289,7 @@ function head(lang, kind, path, base) {
   const title = kind === "home" ? t.title : t.gameTitle;
   const desc = kind === "home" ? t.desc : t.gameDesc;
   const alt = (l) => SITE + PATHS[l][kind];
-  const og = SITE + `assets/img/og-${lang}.jpg`;
+  const og = SITE + fp(`assets/img/og-${lang}.jpg`);
   const ed = EDITIONS[lang];
   const ld = kind === "home" ? `
 <script type="application/ld+json">${JSON.stringify({
@@ -319,11 +326,11 @@ ${Object.keys(PATHS).map((l) => `<link rel="alternate" hreflang="${l}" href="${a
 <meta property="og:locale" content="${t.locale}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F2BD4E">
-<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
-<link rel="icon" href="${base}favicon.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
+<link rel="icon" href="${base}${fp("favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="${base}${fp("favicon.png")}" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="${base}${fp("apple-touch-icon.png")}">
 <link rel="preload" href="${base}assets/fonts/fira-sans-extra-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${base}assets/css/site.css">${ld}
+<link rel="stylesheet" href="${base}${fp("assets/css/site.css")}">${ld}
 </head>`;
 }
 
@@ -346,7 +353,7 @@ function game(lang, base, home) {
   return `<div data-rusc data-bee="${base}assets/img/abella-groga.webp" data-order-href="${h("ordre")}" data-book-href="${h("interactiu")}" data-newsletter-href="${h("butlleti")}" data-author-href="${h("autora")}" data-buy-href="${shop(lang)}"><noscript>${t.noscript}</noscript></div>`;
 }
 
-const scripts = (base) => ["rusc-engine.js", "rusc-levels.js", "rusc-objects.js", "rusc.js"].map((f) => `<script src="${base}assets/js/${f}" defer></script>`).join("\n");
+const scripts = (base) => ["rusc-engine.js", "rusc-levels.js", "rusc-objects.js", "rusc.js"].map((f) => `<script src="${base}${fp(`assets/js/${f}`)}" defer></script>`).join("\n");
 
 function newsletter(lang) {
   const t = W[lang];
@@ -587,8 +594,8 @@ function notFoundPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ser una abella</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="${SITE}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${SITE}assets/css/site.css">
+<link rel="icon" href="${SITE}${fp("favicon.svg")}" type="image/svg+xml">
+<link rel="stylesheet" href="${SITE}${fp("assets/css/site.css")}">
 </head>
 <body class="page-game">
 <main class="lost">
