@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://david-rodenas.com/ser-una-abella/sitemap.xml

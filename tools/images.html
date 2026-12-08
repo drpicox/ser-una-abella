@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Drawn by tools/images.sh into the site's icons and sharing pictures.
+     ?pic=og&lang=ca|es|en   1200×630 picture for links shared on social media
+     ?pic=touch              180×180 icon for phones' home screens
+     ?pic=fav                64×64 icon for browsers that don't take SVG -->
+<html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  html, body { margin: 0; background: transparent; }
+  .og { width: 1200px; height: 630px; box-sizing: border-box; background: var(--mel) var(--comb); background-size: 52px 90px;
+        display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: center; padding: 0 104px 0 88px; overflow: hidden; }
+  .og h1 { margin: 0; font: 800 132px/0.86 var(--display); text-transform: uppercase; letter-spacing: -0.01em; color: var(--tinta); }
+  .og h1 span { display: block; }
+  .og p { margin: 26px 0 0; font: 400 40px/1.12 var(--display); color: var(--tinta); max-width: 15em; text-wrap: balance; }
+  .og .by { margin-top: 30px; font: 600 27px/1.2 var(--display); color: var(--tinta-suau); max-width: none; }
+  .og img.cover { width: 340px; height: auto; border-radius: 6px 12px 12px 6px; transform: rotate(3deg);
+                  box-shadow: 0 2px 0 rgba(28,23,16,.25), 0 30px 60px -18px rgba(28,23,16,.55); }
+  .touch { width: 180px; height: 180px; background: var(--mel) var(--comb); background-size: 39px 67.5px; display: grid; place-items: center; }
+  .touch img { width: 150px; transform: translate(2px, 4px); }
+  .fav { width: 64px; height: 64px; }
+  .fav img { width: 64px; height: 64px; display: block; }
+</style>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const pic = q.get("pic") || "og", lang = q.get("lang") || "ca";
+  const T = {
+    ca: [["Ser", "una", "abella"], "Estratègies i exercicis per endreçar el teu rusc", "Gemma Grau, amb il·lustracions de Mariona Grau"],
+    es: [["Ser", "una", "abeja"], "Cuaderno de ejercicios para ordenar tu colmena", "Gemma Grau, con ilustraciones de Mariona Grau"],
+    en: [["Be", "a", "Bee"], "Tips and Exercises to Organise your Hive", "Gemma Grau, illustrated by Mariona Grau"],
+  }[lang];
+  if (pic === "og") document.body.innerHTML = `<div class="og"><div><h1>${T[0].map((w) => `<span>${w}</span>`).join("")}</h1><p>${T[1]}</p><p class="by">${T[2]}</p></div><img class="cover" src="../assets/img/llibre-${lang}.jpg" alt=""></div>`;
+  if (pic === "touch") document.body.innerHTML = `<div class="touch"><img src="../assets/img/abella.svg" alt=""></div>`;
+  if (pic === "fav") document.body.innerHTML = `<div class="fav"><img src="../favicon.svg" alt=""></div>`;
+</script>

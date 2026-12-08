@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="Abella">
+  <defs>
+    <clipPath id="abella-cos"><ellipse cx="58" cy="62" rx="38" ry="28"/></clipPath>
+  </defs>
+  <g stroke="#1C1710" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="44" cy="28" rx="16" ry="21" transform="rotate(-28 44 28)" fill="#FFFFFF"/>
+    <ellipse cx="62" cy="26" rx="13" ry="18" transform="rotate(14 62 26)" fill="#FFFFFF"/>
+    <path d="M78 38c-1-9 2-16 8-18M88 42c3-8 9-12 15-11" fill="none"/>
+    <circle cx="86.5" cy="19.5" r="2.6" fill="#1C1710" stroke="none"/>
+    <circle cx="103.5" cy="31" r="2.6" fill="#1C1710" stroke="none"/>
+    <path d="M20 62l-9 3 9 4" fill="#1C1710"/>
+    <ellipse cx="58" cy="62" rx="38" ry="28" fill="#F2B94B"/>
+  </g>
+  <g clip-path="url(#abella-cos)" fill="#1C1710">
+    <path d="M28 30h11v64H28zM48 30h11v64H48z"/>
+  </g>
+  <ellipse cx="58" cy="62" rx="38" ry="28" fill="none" stroke="#1C1710" stroke-width="3"/>
+  <circle cx="77" cy="57" r="3.2" fill="#1C1710"/>
+  <circle cx="88" cy="57" r="3.2" fill="#1C1710"/>
+  <path d="M78 66c3 3 7 3 10 0" fill="none" stroke="#1C1710" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="71" cy="64" rx="3.6" ry="2.2" fill="#F08A5D" opacity=".55"/>
+  <ellipse cx="93" cy="64" rx="3" ry="2.2" fill="#F08A5D" opacity=".55"/>
+</svg>
