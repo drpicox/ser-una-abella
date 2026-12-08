@@ -785,6 +785,17 @@ function beesFor(moves, par) {
   return 1;
 }
 
+// For the page around the game (optional): what happens, as events on the
+// mount that bubble up — rusc:ready, rusc:level, rusc:win.
+function emit(name, detail) {
+  try { mount.dispatchEvent(new CustomEvent("rusc:" + name, { bubbles: true, detail })); } catch (_) { /* old browser */ }
+}
+function progress() {
+  const bees = {};
+  Object.keys(memory.best).forEach((k) => { if (+k < LEVELS.length) bees[k] = beesFor(memory.best[k], LEVELS[+k].par); });
+  return { reached: memory.reached, honey: memory.honey, bees };
+}
+
 function load(i, opts) {
   index = i;
   level = levelData(i);
@@ -805,6 +816,7 @@ function load(i, opts) {
   showHint();
   scheduleHint();
   kick();
+  emit("level", { level: i, room: roomOf(i) });
 }
 
 function showHint() {
@@ -923,6 +935,7 @@ function win(events) {
   memory.best[index] = prev ? Math.min(prev, moves) : moves;
   memory.reached = Math.max(memory.reached, index + 1);
   save();
+  emit("win", Object.assign({ level: index, room: roomOf(index), moves, bees, roomEnd: isRoomEnd(index), tip: T.tips[index % T.tips.length] }, progress()));
   // Honey runs through the hive from the last cell you filled.
   const lastMatch = [...events].reverse().find((e) => e.type === "match");
   const from = lastMatch ? centers[lastMatch.cell] : centers[0];
@@ -1305,6 +1318,14 @@ mount.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !levelsEl.hidden) { hideLevels(); canvas.focus({ preventScroll: true }); }
 });
 
+// The page can open a board: mount.dispatchEvent(new CustomEvent("rusc:play", { detail: { level: 6 } })).
+mount.addEventListener("rusc:play", (e) => {
+  const n = e.detail && e.detail.level;
+  if (!Number.isInteger(n) || n < 0 || n > memory.reached) return; // same rule as the level picker
+  hideLevels();
+  load(n, { animate: true });
+});
+
 /* Size, visibility, start. */
 
 function resize() {
@@ -1340,4 +1361,5 @@ load(Math.min(memory.level, memory.reached), { animate: false });
 const home = beeHome();
 if (REDUCED) { bee.x = home.x; bee.y = home.y; } else { bee.x = W + 40; bee.y = home.y + 30; }
 kick();
+emit("ready", Object.assign({ level: index, room: roomOf(index), rooms: T.rooms, tips: T.tips, roomSize: ROOM_SIZE, levels: LEVELS.length }, progress()));
 })();

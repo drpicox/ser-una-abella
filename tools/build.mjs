@@ -304,8 +304,7 @@ function homePage(lang) {
   return `${head(lang, "home", path, base)}
 <body>
 <a class="skip" href="#contingut">${t.skip}</a>
-<div class="hero">
-  <header class="top">
+<header class="top top--hero">
     <div class="wrap top__in">
       <a class="brand" href="./"><img src="${base}assets/img/abella.svg" alt="" width="120" height="100"><span>${ed.title}</span></a>
       <div class="nav">
@@ -314,8 +313,9 @@ function homePage(lang) {
         ${langs(lang, "home", base)}
       </div>
     </div>
-  </header>
-  <main id="contingut">
+</header>
+<main id="contingut">
+<div class="hero">
   <section class="wrap hero__in" aria-labelledby="titol">
     <div class="hero__head">
       <h1 class="hero__title" id="titol">${t.heroTitle.map((w) => `<span>${w}</span>`).join(" ")}</h1>
