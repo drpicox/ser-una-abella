@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs><clipPath id="c"><ellipse cx="31" cy="39" rx="16" ry="12"/></clipPath></defs>
-  <path d="M32 3.5 56.7 17.75v28.5L32 60.5 7.3 46.25v-28.5z" fill="#F2B94B" stroke="#1C1710" stroke-width="4" stroke-linejoin="round"/>
-  <ellipse cx="27" cy="24" rx="7.5" ry="10" transform="rotate(-24 27 24)" fill="#fff" stroke="#1C1710" stroke-width="3"/>
-  <ellipse cx="31" cy="39" rx="16" ry="12" fill="#FFF4D6"/>
+  <path d="M32 3.5 56.7 17.75v28.5L32 60.5 7.3 46.25v-28.5z" fill="#1C1710" stroke="#F2BD4E" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="27" cy="24" rx="7.5" ry="10" transform="rotate(-24 27 24)" fill="#FFFBF2"/>
+  <ellipse cx="31" cy="39" rx="16" ry="12" fill="#F2BD4E"/>
   <g clip-path="url(#c)" fill="#1C1710"><path d="M20 24h6v30h-6zM30 24h6v30h-6z"/></g>
-  <ellipse cx="31" cy="39" rx="16" ry="12" fill="none" stroke="#1C1710" stroke-width="3"/>
-  <circle cx="41.5" cy="37" r="2" fill="#1C1710"/>
+  <ellipse cx="31" cy="39" rx="16" ry="12" fill="none" stroke="#FFF4D6" stroke-width="2.5"/>
+  <circle cx="41.5" cy="37" r="2.2" fill="#1C1710"/>
 </svg>

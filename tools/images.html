@@ -8,16 +8,18 @@
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
   html, body { margin: 0; background: transparent; }
-  .og { width: 1200px; height: 630px; box-sizing: border-box; background: var(--mel) var(--comb); background-size: 52px 90px;
-        display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: center; padding: 0 104px 0 88px; overflow: hidden; }
-  .og h1 { margin: 0; font: 800 132px/0.86 var(--display); text-transform: uppercase; letter-spacing: -0.01em; color: var(--tinta); }
+  .og { position: relative; width: 1200px; height: 630px; box-sizing: border-box; background: var(--mel) var(--comb); background-size: 52px 90px;
+        display: grid; grid-template-columns: 1fr 330px; gap: 60px; align-items: center; padding: 0 110px 0 88px; overflow: hidden; }
+  .og h1 { margin: 0; font: 800 136px/0.85 var(--display); text-transform: uppercase; letter-spacing: -0.005em; color: var(--negre); }
   .og h1 span { display: block; }
-  .og p { margin: 26px 0 0; font: 400 40px/1.12 var(--display); color: var(--tinta); max-width: 15em; text-wrap: balance; }
-  .og .by { margin-top: 30px; font: 600 27px/1.2 var(--display); color: var(--tinta-suau); max-width: none; }
-  .og img.cover { width: 340px; height: auto; border-radius: 6px 12px 12px 6px; transform: rotate(3deg);
-                  box-shadow: 0 2px 0 rgba(28,23,16,.25), 0 30px 60px -18px rgba(28,23,16,.55); }
-  .touch { width: 180px; height: 180px; background: var(--mel) var(--comb); background-size: 39px 67.5px; display: grid; place-items: center; }
-  .touch img { width: 150px; transform: translate(2px, 4px); }
+  .og p { margin: 26px 0 0; font: 400 40px/1.12 var(--display); color: var(--negre); max-width: 15em; text-wrap: balance; }
+  .og .by { margin-top: 28px; font: 600 27px/1.2 var(--display); color: var(--tinta-suau); max-width: none; }
+  .og .bee { position: absolute; width: 170px; left: 400px; top: 66px; transform: rotate(-8deg); }
+  .og img.cover { width: 330px; height: auto; border-radius: 6px 12px 12px 6px; transform: rotate(3deg);
+                  box-shadow: 0 2px 0 rgba(28,23,16,.25), 0 30px 60px -18px rgba(28,23,16,.6); }
+  .og::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: var(--negre); }
+  .touch { width: 180px; height: 180px; background: var(--negre); display: grid; place-items: center; }
+  .touch img { width: 146px; transform: translate(2px, 2px) rotate(-6deg); }
   .fav { width: 64px; height: 64px; }
   .fav img { width: 64px; height: 64px; display: block; }
 </style>
@@ -30,7 +32,8 @@
     es: [["Ser", "una", "abeja"], "Cuaderno de ejercicios para ordenar tu colmena", "Gemma Grau, con ilustraciones de Mariona Grau"],
     en: [["Be", "a", "Bee"], "Tips and Exercises to Organise your Hive", "Gemma Grau, illustrated by Mariona Grau"],
   }[lang];
-  if (pic === "og") document.body.innerHTML = `<div class="og"><div><h1>${T[0].map((w) => `<span>${w}</span>`).join("")}</h1><p>${T[1]}</p><p class="by">${T[2]}</p></div><img class="cover" src="../assets/img/llibre-${lang}.jpg" alt=""></div>`;
-  if (pic === "touch") document.body.innerHTML = `<div class="touch"><img src="../assets/img/abella.svg" alt=""></div>`;
+  const bee = `<img class="bee" src="../assets/img/abella-groga.webp" alt="">`;
+  if (pic === "og") document.body.innerHTML = `<div class="og"><div><h1>${T[0].map((w) => `<span>${w}</span>`).join("")}</h1><p>${T[1]}</p><p class="by">${T[2]}</p></div><img class="cover" src="../assets/img/llibre-${lang}.jpg" alt="">${bee}</div>`;
+  if (pic === "touch") document.body.innerHTML = `<div class="touch"><img src="../assets/img/abella-groga.webp" alt=""></div>`;
   if (pic === "fav") document.body.innerHTML = `<div class="fav"><img src="../favicon.svg" alt=""></div>`;
 </script>

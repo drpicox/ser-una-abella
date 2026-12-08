@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Endreça el rusc — el joc de Ser una abella</title>
-<meta name="description" content="Ajunta tres coses iguals a la mateixa cel·la i fes mel. Un joc per endreçar el rusc, del llibre Ser una abella de Gemma Grau.">
+<meta name="description" content="Ajunta tres coses iguals en una cel·la i endreça el rusc, de la roba a la decoració. Un joc del llibre Ser una abella de Gemma Grau.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://david-rodenas.com/ser-una-abella/joc/">
 <link rel="alternate" hreflang="ca" href="https://david-rodenas.com/ser-una-abella/joc/">
@@ -14,25 +14,24 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ser una abella">
 <meta property="og:title" content="Endreça el rusc — el joc de Ser una abella">
-<meta property="og:description" content="Ajunta tres coses iguals a la mateixa cel·la i fes mel. Un joc per endreçar el rusc, del llibre Ser una abella de Gemma Grau.">
+<meta property="og:description" content="Ajunta tres coses iguals en una cel·la i endreça el rusc, de la roba a la decoració. Un joc del llibre Ser una abella de Gemma Grau.">
 <meta property="og:url" content="https://david-rodenas.com/ser-una-abella/joc/">
 <meta property="og:image" content="https://david-rodenas.com/ser-una-abella/assets/img/og-ca.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ca_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2B94B">
+<meta name="theme-color" content="#F2BD4E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/fira-sans-extra-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/img/rusc-objectes.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body class="page-game">
-<header class="top">
+<header class="top top--hero">
   <div class="wrap top__in">
-    <a class="brand" href="../"><img src="../assets/img/abella.svg" alt="" width="120" height="100"><span>Ser una abella</span></a>
+    <a class="brand" href="../"><img src="../assets/img/abella-groga.webp" alt="" width="300" height="303"><span>Ser una abella</span></a>
     <div class="nav">
       <a class="btn btn--ink nav__buy nav__buy--always" href="../#compra">Compra'l</a>
       <nav class="langs" aria-label="Idioma"><span aria-current="true" lang="ca" title="Català">CA</span><a href="../es/juego/" hreflang="es" lang="es" title="Castellano">ES</a><a href="../en/game/" hreflang="en" lang="en" title="English">EN</a></nav>
@@ -42,15 +41,16 @@
 <main class="game-page">
   <h1 class="visually-hidden">Endreça el rusc</h1>
   <div class="frame">
-    <div data-rusc data-atlas="../assets/img/rusc-objectes.webp" data-method-href="../#metode" data-buy-href="../#compra"><noscript>Per jugar a endreçar el rusc cal JavaScript.</noscript></div>
+    <div data-rusc data-bee="../assets/img/abella-groga.webp" data-order-href="../#ordre" data-book-href="../#interactiu" data-newsletter-href="../#butlleti" data-author-href="../#autora" data-buy-href="https://www.amazon.es/dp/B0DRSQVJCK"><noscript>Per jugar a endreçar el rusc cal JavaScript.</noscript></div>
   </div>
   <aside class="game-book">
     <img src="../assets/img/llibre-ca.jpg" width="348" height="500" alt="">
-    <div><p>Un joc del llibre <cite>Ser una abella</cite>, de Gemma Grau.</p><a class="btn btn--ink" href="../">Torna al llibre</a></div>
+    <div><p>Un joc del llibre <cite>Ser una abella</cite>, de Gemma Grau.</p><a class="btn btn--honey" href="../">Torna al llibre</a></div>
   </aside>
 </main>
 <script src="../assets/js/rusc-engine.js" defer></script>
 <script src="../assets/js/rusc-levels.js" defer></script>
+<script src="../assets/js/rusc-objects.js" defer></script>
 <script src="../assets/js/rusc.js" defer></script>
 </body>
 </html>

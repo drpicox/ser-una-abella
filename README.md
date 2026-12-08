@@ -14,13 +14,18 @@ Web del llibre **«Ser una abella. Estratègies i exercicis per endreçar el teu
 | `index.html`, `es/`, `en/` | La pàgina del llibre en català, castellà i anglès, amb el joc a dalt |
 | `joc/`, `es/juego/`, `en/game/` | El joc sol, a pantalla completa (millor al mòbil) |
 | `404.html` | La pàgina per a adreces que no existeixen |
+| `vella/` | La web anterior, tal com era abans d'aquests canvis, per comparar-la amb la nova (vegeu més avall) |
+| `v2/`, `v3/` | Dues propostes anteriors de portada, congelades: fan servir els fitxers de `vella/` |
 | `assets/css/site.css` | Tots els estils |
-| `assets/js/rusc-engine.js` | Les regles del joc, el solucionador i el generador de nivells |
-| `assets/js/rusc-levels.js` | Els 30 nivells (generat, no s'edita a mà) |
-| `assets/js/rusc.js` | El joc a la pàgina: dibuix, so, tacte, teclat, textos en tres idiomes |
-| `assets/img/` | Portades, abella, objectes del joc i imatges per compartir a xarxes |
+| `assets/js/rusc-engine.js` | Les regles del joc i el solucionador |
+| `assets/js/rusc-levels.js` | Els set nivells, amb tres taulers cadascun (generat, no s'edita a mà) |
+| `assets/js/rusc-objects.js` | Els objectes del joc, dibuixats en vectors, i els colors de cada nivell |
+| `assets/js/rusc.js` | El joc a la pàgina: dibuix, so, tacte, teclat, textos en tres idiomes i missatges del llibre |
+| `assets/img/` | Portades, l'abella, les il·lustracions de la Mariona (`il/`) i les imatges per compartir |
 | `assets/fonts/` | Fira Sans Extra Condensed (la lletra de la portada) i Literata |
-| `tools/` | Els scripts que generen les pàgines, els nivells i les imatges |
+| `tools/` | Els scripts que generen les pàgines, els taulers i les imatges |
+
+La web és a franges negres i grogues, com una abella, i fa servir els textos de la Gemma per a Amazon (A+). Els hexàgons només hi són on porten informació: les 3 causes, els 4 pilars, els 5 criteris i les 6 creences del llibre, les quatre habilitats numerades, les onze sessions en ordre i les cel·les del joc. Les úniques imatges són les il·lustracions de la Mariona.
 
 ## Com canviar textos
 
@@ -32,7 +37,7 @@ node tools/build.mjs
 
 Això torna a escriure les sis pàgines, el `404.html`, el `sitemap.xml` i el `robots.txt`. Les pàgines no s'editen a mà: es tornarien a sobreescriure.
 
-Els textos del joc (nivells, missatges, consells del llibre) són a `assets/js/rusc.js`, a l'objecte `WORDS`.
+Els textos del joc són a `assets/js/rusc.js`, a l'objecte `WORDS`: els noms dels nivells, les explicacions i, a `cards`, el missatge del llibre que surt després de cada nivell.
 
 Per veure-ho a l'ordinador:
 
@@ -42,27 +47,58 @@ python3 -m http.server 8000
 
 i obre <http://localhost:8000/>.
 
-## El joc
+## El joc: Endreça el rusc
 
-Tres coses iguals a la mateixa cel·la fan mel. Cada cel·la té tres llocs; quan una cel·la queda buida, surt el que hi havia al darrere. Com menys moviments, més abelles (d'una a tres). Els nivells van per estances, com les sessions del llibre: l'armari, la cuina, el bany, l'estudi i records i joguines. Després del nivell 30, el joc en genera de nous sense fi («Tota la casa»). Cada nivell guanyat mostra una idea del llibre.
+Set nivells, un per estança, en l'ordre en què el llibre endreça la casa: roba; abrics, sabates i complements; bany; cuina; documents i llibres; objectes personals; i decoració. Cada nivell té la seva gamma de colors, i el tauler té la forma d'una cosa de l'estança: una calaixera, un barret, un mirall, una paella, un llibre, un cor i una flor.
 
-Es juga amb el ratolí, amb el dit (arrossegant o tocant l'objecte i després la cel·la) i amb el teclat. Al mòbil, la pàgina es pot desplaçar tocant fora dels objectes. El progrés es desa al navegador.
+Les regles són la variant que va proposar la Gemma:
 
-Per tornar a fer els nivells (triga uns minuts):
+- Cada cel·la té tres llocs. Tres coses iguals a la mateixa cel·la s'endrecen: es fonen en una peça gran que ocupa tota la cel·la.
+- Sempre hi ha una cel·la més que tipus de coses.
+- Les coses només es mouen a una cel·la del costat.
+- Les peces endreçades també es mouen a una cel·la del costat, si no n'hi ha cap altra: hi canvien de lloc amb les coses que hi ha. Així es poden moure les petites.
+- Has guanyat quan totes les coses estan endreçades.
+
+Sobre l'última regla: la proposta deia que la peça gran es pot moure per poder moure les petites. Si només pogués anar a una cel·la buida, el joc s'encallaria molt sovint (en proves, unes nou partides de cada deu). Si canvia de lloc amb les coses de la cel·la del costat, no s'encalla.
+
+Cada tauler està comprovat: el solucionador en troba el mínim de moviments, i un jugador maldestre el juga 200 vegades sense quedar-se mai encallat. Si tot i així algú arriba a un carreró sense sortida, el joc ho detecta i li proposa desfer l'últim moviment o tornar a començar el nivell.
+
+En guanyar, les peces fan una reverència, al voltant del rusc surten flors dels colors del nivell i una abella hi passa volant, tot a poc a poc. Després surt una targeta amb una idea del llibre: les tres causes del desordre, els quatre pilars, els cinc criteris, l'ordre de les sessions… Només el titular, sense explicar-ne el contingut, amb un detall del llibre (els exercicis, les plantilles) i un enllaç: comprar el llibre, apuntar-se al butlletí o anar a una secció de la web. Sempre hi ha el botó «Següent nivell», i al final «Torna a començar», amb taulers nous.
+
+Es juga amb el ratolí (arrossegant), amb el dit (tocant la cosa i després la cel·la) i amb el teclat (fletxes, Retorn, Esc, Z per desfer i R per tornar a començar). El progrés es desa al navegador.
+
+Per tornar a fer els taulers (triga uns minuts):
 
 ```sh
 node tools/levels.mjs            # escriu assets/js/rusc-levels.js
-node tools/levels.mjs --report   # a més, diu quants moviments calen a cada nivell
+node tools/levels.mjs --report   # només diu com han sortit, sense escriure res
 ```
 
-Per tornar a fer la imatge dels objectes (`assets/img/rusc-objectes.webp`) a partir de Fluent Emoji: `sh tools/atlas.sh`. Per tornar a fer les icones i les imatges per compartir: `sh tools/images.sh` (necessita Google Chrome).
+Per tornar a fer les icones i les imatges per compartir: `sh tools/images.sh` (necessita Google Chrome i ImageMagick).
+
+## La web anterior, per comparar
+
+La carpeta `vella/` és una còpia de la web tal com era abans de fer-la nova (el commit `38b3e46`), perquè la Gemma pugui comparar-les:
+
+- La nova: <https://david-rodenas.com/ser-una-abella/>
+- La vella: <https://david-rodenas.com/ser-una-abella/vella/> (i `vella/es/`, `vella/en/`, `vella/joc/`)
+
+És una còpia congelada: les pàgines, els estils, el joc antic i les seves imatges, tot a dins de `vella/`. No es genera amb cap script (les eines que la feien són a la història de git, al mateix commit) i no surt al `sitemap.xml`. Les propostes `v2/` i `v3/` també en fan servir els fitxers. Quan ja no calgui comparar, es pot esborrar `vella/` juntament amb `v2/` i `v3/`.
+
+## El butlletí
+
+El formulari del butlletí encara no està connectat a cap servei: ara obre un correu adreçat a `hola@ser-una-abella.cat` per demanar l'alta, i aquesta adreça no funcionarà fins que no s'arregli el domini (vegeu més avall). Quan hi hagi un servei de butlletins (MailerLite, Brevo, Buttondown…), cal l'adreça on el seu formulari envia les dades i el nom del camp del correu:
+
+```sh
+NEWSLETTER_URL=https://… NEWSLETTER_FIELD=email node tools/build.mjs
+```
 
 ## Passar al domini propi
 
 Quan el domini funcioni (vegeu la secció següent):
 
 1. Crea un fitxer `CNAME` a l'arrel amb una sola línia: `www.ser-una-abella.cat`
-2. Genera les pàgines per al domini definitiu, que ja es poden indexar als cercadors:
+2. Genera les pàgines per al domini definitiu, que ja es poden indexar als cercadors (si ja hi ha servei de butlletins, afegeix-hi també `NEWSLETTER_URL` i `NEWSLETTER_FIELD`):
    ```sh
    SITE_URL=https://www.ser-una-abella.cat/ PREVIEW=0 node tools/build.mjs
    ```
@@ -115,7 +151,8 @@ Després, segueix els passos de «Passar al domini propi». Recomanat: a la conf
 
 ## Crèdits i llicències
 
-- Text i portades: © Gemma Grau. Il·lustracions del llibre: Mariona Grau.
-- L'abella de la web és provisional: el millor seria fer servir les il·lustracions originals de la Mariona.
-- Objectes del joc: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) de Microsoft, llicència MIT (`assets/img/LLICENCIA-FLUENT-EMOJI.txt`).
+- Text i portades: © Gemma Grau.
+- Il·lustracions: Mariona Grau, del llibre. L'abella groga és una de les seves, acolorida per a la web.
+- Objectes del joc: dibuixats per a aquesta web (`assets/js/rusc-objects.js`).
+- Objectes del joc antic (`vella/`, `v2/` i `v3/`): [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) de Microsoft, llicència MIT (`vella/assets/img/LLICENCIA-FLUENT-EMOJI.txt`).
 - Lletres: Fira Sans Extra Condensed i Literata, llicència SIL Open Font License (`assets/fonts/OFL-*.txt`).

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ser una abeja — Cuaderno de ejercicios para ordenar tu colmena</title>
-<meta name="description" content="El libro de Gemma Grau para ordenar tu casa y mantenerla en orden: las tres causas del desorden, los cuatro pilares del orden, cinco criterios de selección, ejercicios y plantillas. Y un juego para ordenar la colmena.">
+<meta name="description" content="El libro de Gemma Grau para ordenar tu casa y mantenerla en orden: las tres causas del desorden, los cuatro pilares del orden, los cinco criterios de selección, sesiones de orden por estancias, ejercicios y plantillas. Y un juego para ordenar la colmena.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://david-rodenas.com/ser-una-abella/es/">
 <link rel="alternate" hreflang="ca" href="https://david-rodenas.com/ser-una-abella/">
@@ -14,33 +14,32 @@
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="Ser una abeja">
 <meta property="og:title" content="Ser una abeja — Cuaderno de ejercicios para ordenar tu colmena">
-<meta property="og:description" content="El libro de Gemma Grau para ordenar tu casa y mantenerla en orden: las tres causas del desorden, los cuatro pilares del orden, cinco criterios de selección, ejercicios y plantillas. Y un juego para ordenar la colmena.">
+<meta property="og:description" content="El libro de Gemma Grau para ordenar tu casa y mantenerla en orden: las tres causas del desorden, los cuatro pilares del orden, los cinco criterios de selección, sesiones de orden por estancias, ejercicios y plantillas. Y un juego para ordenar la colmena.">
 <meta property="og:url" content="https://david-rodenas.com/ser-una-abella/es/">
 <meta property="og:image" content="https://david-rodenas.com/ser-una-abella/assets/img/og-es.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2B94B">
+<meta name="theme-color" content="#F2BD4E">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/fira-sans-extra-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/img/rusc-objectes.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="../assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"Ser una abeja","alternateName":"Cuaderno de ejercicios para ordenar tu colmena","author":{"@type":"Person","name":"Gemma Grau"},"illustrator":{"@type":"Person","name":"Mariona Grau"},"inLanguage":"es","numberOfPages":205,"url":"https://david-rodenas.com/ser-una-abella/es/","image":"https://david-rodenas.com/ser-una-abella/assets/img/llibre-es.jpg","workTranslation":[{"@type":"Book","name":"Ser una abella","inLanguage":"ca"},{"@type":"Book","name":"Be a Bee","inLanguage":"en"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contingut">Ir al contenido</a>
 <header class="top top--hero">
-    <div class="wrap top__in">
-      <a class="brand" href="./"><img src="../assets/img/abella.svg" alt="" width="120" height="100"><span>Ser una abeja</span></a>
-      <div class="nav">
-        <nav class="nav__links" aria-label="Secciones"><a href="#llibre">El libro</a><a href="#metode">El método</a><a href="#autora">La autora</a><a href="#compra">Cómpralo</a></nav>
-        <a class="btn btn--ink nav__buy" href="#compra">Cómpralo</a>
-        <nav class="langs" aria-label="Idioma"><a href="../" hreflang="ca" lang="ca" title="Català">CA</a><span aria-current="true" lang="es" title="Castellano">ES</span><a href="../en/" hreflang="en" lang="en" title="English">EN</a></nav>
-      </div>
+  <div class="wrap top__in">
+    <a class="brand" href="./"><img src="../assets/img/abella-groga.webp" alt="" width="300" height="303"><span>Ser una abeja</span></a>
+    <div class="nav">
+      <nav class="nav__links" aria-label="Secciones"><a href="#llibre">El libro</a><a href="#ordre">El orden</a><a href="#metode">Las sesiones</a><a href="#autora">La autora</a></nav>
+      <a class="btn btn--ink nav__buy" href="#compra">Cómpralo</a>
+      <nav class="langs" aria-label="Idioma"><a href="../" hreflang="ca" lang="ca" title="Català">CA</a><span aria-current="true" lang="es" title="Castellano">ES</span><a href="../en/" hreflang="en" lang="en" title="English">EN</a></nav>
     </div>
+  </div>
 </header>
 <main id="contingut">
 <div class="hero">
@@ -49,74 +48,115 @@
       <h1 class="hero__title" id="titol"><span>Ser</span> <span>una</span> <span>abeja</span></h1>
       <p class="hero__sub">Cuaderno de ejercicios para ordenar tu colmena</p>
     </div>
-    <div class="hero__game">
+    <div class="hero__game" id="joc">
       <div class="frame">
-        <div data-rusc data-atlas="../assets/img/rusc-objectes.webp" data-method-href="#metode" data-buy-href="#compra"><noscript>Para jugar a ordenar la colmena hace falta JavaScript.</noscript></div>
+        <div data-rusc data-bee="../assets/img/abella-groga.webp" data-order-href="#ordre" data-book-href="#interactiu" data-newsletter-href="#butlleti" data-author-href="#autora" data-buy-href="https://www.amazon.es/dp/B0DRSQY62Q"><noscript>Para jugar a ordenar la colmena hace falta JavaScript.</noscript></div>
       </div>
-      <p class="hero__full"><a href="../es/juego/">Abre el juego a pantalla completa</a></p>
+      <p class="hero__caption">Ordena la colmena como propone el libro: siete niveles, de la ropa a la decoración. <a class="hero__full" href="../es/juego/">Juega a pantalla completa</a></p>
     </div>
     <div class="hero__body">
       <p class="hero__lead">Hay personas que nacen ordenadas. Yo no. Sin embargo, por fin he conseguido mantener el orden en mi colmena. ¿Quieres saber mi secreto?</p>
       <p class="hero__by">Gemma Grau, con ilustraciones de Mariona Grau</p>
-      <p class="hero__cta"><a class="btn btn--ink" href="#compra">Compra el libro</a> <a class="btn btn--line" href="#llibre">Qué encontrarás</a></p>
+      <p class="hero__cta"><a class="btn btn--ink" href="#compra">Compra el libro</a> <a class="btn btn--line" href="#ordre">Qué encontrarás</a></p>
       
     </div>
   </section>
 </div>
 
-<section class="section book" id="llibre" aria-labelledby="llibre-t">
-  <div class="wrap book__in">
-    <figure class="book__cover"><img src="../assets/img/llibre-es.jpg" width="348" height="500" alt="Portada del libro Ser una abeja, de Gemma Grau: fondo amarillo de panal, el título en letras negras y una abeja" loading="lazy"></figure>
-    <div class="book__text measure">
-      <h2 id="llibre-t">Ordena tu casa, ordena tu vida</h2>
-      <p>Este libro también podría llamarse así. Pero la metáfora de la abeja aporta una mirada distinta a todas esas ideas sobre el orden que todavía te cuesta aplicar.</p>
-      <p>Dentro encontrarás consejos de siempre, lo mejor de la magia japonesa, la calidez de las <i lang="en">home-makers</i> americanas y, sobre todo, la estructura del método de la abeja, con muchas estrategias, ejercicios prácticos y plantillas para completar.</p>
-      <h3>Un libro para hacer, no solo para leer</h3>
-      <p>Cada sección tiene ejercicios para reflexionar sobre lo que has leído y fichas de trabajo para aplicar las estrategias. En papel tienes espacio para hacer los ejercicios y completar las plantillas en el propio libro, e ilustraciones para colorear.</p>
-      <dl class="facts"><div><dt>Páginas</dt><dd>205</dd></div><div><dt>Formato</dt><dd>Papel</dd></div><div><dt>Idiomas</dt><dd>Castellano, catalán e inglés</dd></div><div><dt>Ilustraciones</dt><dd>Mariona Grau</dd></div></dl>
-    </div>
-  </div>
-</section>
-
-<section class="section keys" aria-labelledby="keys-t">
-  <div class="wrap">
-    <h2 id="keys-t">Qué descubrirás</h2>
-    <ul class="keys__list"><li><span class="hexnum" aria-hidden="true">3</span><span class="keys__label"><span class="visually-hidden">3 </span>causas del desorden</span></li><li><span class="hexnum" aria-hidden="true">4</span><span class="keys__label"><span class="visually-hidden">4 </span>pilares del orden</span></li><li><span class="hexnum" aria-hidden="true">5</span><span class="keys__label"><span class="visually-hidden">5 </span>criterios de selección</span></li></ul>
-    <p class="keys__more">Y una forma distinta de doblar la ropa. Conserva solo lo que te gusta y utilizas, rodéate de las cosas bonitas que te hacen feliz y aplica pequeños cambios que, con el tiempo, marcarán una gran diferencia.</p>
-  </div>
-</section>
-
-<section class="section bees" aria-labelledby="bees-t">
+<section class="band band--black bees" id="llibre" aria-labelledby="llibre-t">
   <div class="wrap bees__in">
-    <div class="bees__art" aria-hidden="true">
-      <svg class="flight" viewBox="0 0 200 120" fill="none"><path d="M4 116C30 70 62 112 88 80s6-50 38-50 46 26 70-18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/></svg>
-      <img src="../assets/img/abella.svg" alt="" width="120" height="100" loading="lazy">
-    </div>
-    <div class="measure">
-      <h2 id="bees-t">Sobre las personas y las abejas</h2>
+    <div class="bees__text">
+      <h2 id="llibre-t">Sobre las personas y las abejas</h2>
       <p class="bees__first">Yo no soy una abeja y, cuando termines de leer este libro, tú tampoco lo serás.</p>
-      <p>Aun así, me gusta comparar a las abejas, que vuelan de flor en flor y hacen miel, con las personas que mantienen su colmena ordenada y limpia. Eso les permite vivir con más tranquilidad y dedicarse a otras actividades.</p>
-      <p>La abeja es, pues, una metáfora de ser ordenado, de tener buenos hábitos y de conseguir una vida más plena.</p>
+      <p>Sin embargo, me gusta comparar a las abejas, que vuelan de flor en flor y hacen miel, con las personas que mantienen sus colmenas ordenadas y limpias. Eso les permite vivir con más tranquilidad y dedicarse a otras actividades.</p>
+      <p>La abeja es, pues, una metáfora de ser ordenado, tener buenos hábitos y conseguir una vida más plena.</p>
+    </div>
+    <img class="bees__art" src="../assets/img/il/abelles-volant.webp" width="962" height="446" alt="" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<section class="band band--honey order" id="ordre" aria-labelledby="ordre-t">
+  <div class="wrap">
+    <h2 class="skills__h" id="ordre-t">Habilidades necesarias para ser una abeja</h2>
+    <div class="order__in">
+      <div class="skill">
+        <span class="hex hex--step" aria-hidden="true">1</span>
+        <h3>Entender el orden y el desorden</h3>
+        <p>Propuesta de ejercicios que te harán reflexionar sobre los motivos que producen el desorden, sobre cómo conseguir el orden, comprender la relación con tus objetos y analizar las creencias que te impiden despedirte de algunos de ellos.</p>
+        <p class="order__more">Todo esto está en el libro, con ejercicios para aplicarlo a tu colmena.</p>
+      </div>
+      <ul class="comb" role="list">
+        <li class="comb__cell"><span class="comb__n" aria-hidden="true">3</span><span class="comb__label"><span class="visually-hidden">3 </span>causas del desorden</span></li>
+        <li class="comb__cell"><span class="comb__n" aria-hidden="true">4</span><span class="comb__label"><span class="visually-hidden">4 </span>pilares del orden</span></li>
+        <li class="comb__cell"><span class="comb__n" aria-hidden="true">5</span><span class="comb__label"><span class="visually-hidden">5 </span>criterios de selección</span></li>
+        <li class="comb__cell"><span class="comb__n" aria-hidden="true">6</span><span class="comb__label"><span class="visually-hidden">6 </span>creencias que te hacen guardar cosas</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="section method" id="metode" aria-labelledby="metode-t">
-  <div class="wrap">
-    <h2 id="metode-t">Habilidades necesarias para ser una abeja</h2>
-    <ol class="steps">
-      <li class="step"><span class="hexnum" aria-hidden="true">1</span><h3>Entender el orden y el desorden</h3><p>Ejercicios para reflexionar sobre los motivos del desorden y sobre cómo conseguir el orden, comprender tu relación con los objetos y analizar las creencias que te impiden despedirte de algunos.</p></li>
-      <li class="step"><span class="hexnum" aria-hidden="true">2</span><h3>Crear orden en tu colmena</h3><p>Sesiones de orden organizadas por estancia y tipo de objeto. Para cada zona de la casa, una lista de estrategias y una plantilla de seguimiento.</p></li>
-      <li class="step"><span class="hexnum" aria-hidden="true">3</span><h3>Crear nuevos hábitos</h3><p>Ser ordenado también es tener buenos hábitos y mantenerlos. Identifica qué tareas necesita tu colmena y cada cuánto, y encuentra el mejor momento para hacerlas hasta que sean un hábito.</p></li>
-      <li class="step"><span class="hexnum" aria-hidden="true">4</span><h3>Aprender a hacer miel</h3><p>Con el ejercicio de la rueda de la vida analizarás cada ámbito vital y definirás objetivos para conseguir la vida que quieres y avanzar en todo lo que te propongas.</p></li>
-    </ol>
+<section class="band band--black method" id="metode" aria-labelledby="metode-t">
+  <div class="wrap method__in">
+    <div class="skill">
+      <span class="hex hex--step" aria-hidden="true">2</span>
+      <h3 id="metode-t">Crear el orden en tu colmena</h3>
+      <p>Propuesta de varias sesiones de orden, organizadas por estancia y tipo de objeto. Para facilitarte estas sesiones, encontrarás, para cada zona de la casa, una lista de estrategias y una plantilla de seguimiento.</p>
+      <p class="method__phases">Cada sesión dura unas dos horas y sigue las tres fases del método de la abeja: planificación, ejecución y cierre.</p>
+      <img class="method__art" src="../assets/img/il/rusc-crema.webp" width="911" height="413" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="sessions">
+      <h4 class="sessions__h">Las sesiones, en el orden del libro</h4>
+      <ol class="sessions__list">
+        <li><span class="hex hex--small" aria-hidden="true">1</span><span>Ropa para salir a la calle</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">2</span><span>Ropa interior, ropa de deporte y ropa de estar por la colmena</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">3</span><span>Abrigos, zapatos y complementos</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">4</span><span>Baño y artículos de cuidado e higiene</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">5</span><span>Cocina y despensa</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">6</span><span>Sala de estar, comedor y otras estancias</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">7</span><span>Recibidor</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">8</span><span>Documentos, apuntes y fotografías</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">9</span><span>Archivos digitales y fotografías digitales</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">10</span><span>Objetos personales</span></li>
+        <li><span class="hex hex--small" aria-hidden="true">11</span><span>Trasteros, garajes y colmenas ajenas</span></li>
+      </ol>
+      <p class="sessions__game">El juego de arriba del todo sigue este orden. <a href="#joc">Juega</a></p>
+    </div>
   </div>
 </section>
 
-<section class="section author" id="autora" aria-labelledby="autora-t">
+<section class="band band--honey habits" id="habits" aria-label="Crear nuevos hábitos, Aprender a hacer miel">
+  <div class="wrap habits__in">
+    <div class="skill">
+      <span class="hex hex--step" aria-hidden="true">3</span>
+      <h3>Crear nuevos hábitos</h3>
+      <p>Ser ordenado implica también tener buenos hábitos y mantenerlos a lo largo del tiempo. Para conseguirlo, hay que identificar cuáles son las tareas y con qué frecuencia deben hacerse en tu colmena, así como determinar el mejor momento para llevarlas a cabo y consolidar el hábito.</p>
+    </div>
+    <div class="skill">
+      <span class="hex hex--step" aria-hidden="true">4</span>
+      <h3>Aprender a hacer miel</h3>
+      <p>Mediante el ejercicio de la rueda de la vida, podrás analizar cada uno de tus ámbitos vitales y definir objetivos para conseguir la vida que deseas y avanzar en todo aquello que te propongas.</p>
+    </div>
+  </div>
+  <img class="habits__art" src="../assets/img/il/prat.webp" width="1005" height="470" alt="" loading="lazy" decoding="async">
+</section>
+
+<section class="band band--black interactive" id="interactiu" aria-labelledby="interactiu-t">
+  <div class="wrap interactive__in">
+    <img class="interactive__art" src="../assets/img/il/flor.webp" width="638" height="586" alt="La flor del índice del libro, dibujada por Mariona Grau, con dos pétalos pintados de color miel" loading="lazy" decoding="async">
+    <div class="interactive__text">
+      <h2 id="interactiu-t">¡Este libro es interactivo!</h2>
+      <p>Pese a la comodidad y la inmediatez del libro digital, los libros en papel adquieren un sentido especial cuando contribuyen a enriquecer la experiencia de lectura. En cada sección hay ejercicios prácticos que permiten reflexionar sobre los conceptos presentados, así como fichas de trabajo para aplicar las estrategias aprendidas.</p>
+      <p>El libro tiene espacio libre para hacer los ejercicios y completar las plantillas directamente en sus páginas, además de ilustraciones para colorear.</p>
+      <dl class="facts"><div><dt>Páginas</dt><dd>205</dd></div><div><dt>Formato</dt><dd>Papel</dd></div><div><dt>Idiomas</dt><dd>Castellano, catalán e inglés</dd></div><div><dt>Ilustraciones</dt><dd>Mariona Grau</dd></div></dl>
+      <p><a class="btn btn--honey" href="https://www.amazon.es/dp/B0DRSQY62Q" rel="noopener">Cómpralo en papel</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--wax author" id="autora" aria-labelledby="autora-t">
   <div class="wrap author__in">
     <blockquote class="author__quote"><p>Hay personas que nacen ordenadas. Yo no.</p><footer>Gemma Grau</footer></blockquote>
-    <div class="measure">
+    <div class="author__text">
       <h2 id="autora-t">Gemma Grau</h2>
       <p>Gemma Grau es una gran entusiasta de la mejora continua. Hace más de quince años que se dedica a la gestión de proyectos informáticos: analiza procesos de negocio para mejorarlos mediante la reingeniería de procesos y el desarrollo de aplicaciones.</p>
       <p>Aplicar esa misma mirada al orden y a las tareas domésticas la ha llevado a probar distintos métodos y estrategias para mejorar los procesos de casa y, además, a explicar a otras personas cómo hacerlo.</p>
@@ -125,7 +165,23 @@
   </div>
 </section>
 
-<section class="section buy" id="compra" aria-labelledby="compra-t">
+<section class="band band--honey news" id="butlleti" aria-labelledby="butlleti-t">
+  <div class="wrap news__in">
+    <div>
+      <h2 id="butlleti-t">Recibe ideas para mantener el orden</h2>
+      <p>Apúntate al boletín de <cite>Ser una abeja</cite>: de vez en cuando, ideas para mantener la colmena ordenada y las novedades del libro.</p>
+    </div>
+    <form class="news__form" action="mailto:hola@ser-una-abella.cat" method="get">
+        <input type="hidden" name="subject" value="Quiero recibir el boletín de Ser una abeja">
+        <label class="news__label" for="news-mail">Tu correo electrónico</label>
+        <span class="news__row"><input class="news__input" id="news-mail" type="email" name="body" autocomplete="email" required><button class="btn btn--ink" type="submit">Suscríbeme</button></span>
+        <small class="news__small">Puedes darte de baja cuando quieras.</small>
+      </form>
+  </div>
+  <img class="news__art" src="../assets/img/il/abella-cami.webp" width="833" height="131" alt="" loading="lazy" decoding="async">
+</section>
+
+<section class="band band--black buy" id="compra" aria-labelledby="compra-t">
   <div class="wrap">
     <h2 id="compra-t">Cómpralo</h2>
     <p class="buy__intro">Lo encontrarás en Amazon en castellano, en catalán y en inglés.</p>
@@ -142,14 +198,14 @@
         <h3>Ser una abella</h3>
         <p class="edition__sub">Estratègies i exercicis per endreçar el teu rusc</p>
         <p class="edition__lang" lang="es">En catalán</p>
-        <p class="edition__buy"><a class="btn btn--honey" href="https://www.amazon.es/dp/B0DRSQVJCK" rel="noopener" lang="es">Paper</a> <a class="btn btn--ghost" href="https://www.amazon.es/dp/B0DRPLFBPH" rel="noopener" lang="es">Kindle</a></p>
+        <p class="edition__buy"><a class="btn btn--honey" href="https://www.amazon.es/dp/B0DRSQVJCK" rel="noopener" lang="es">Papel</a> <a class="btn btn--line-light" href="https://www.amazon.es/dp/B0DRPLFBPH" rel="noopener" lang="es">Kindle</a></p>
       </li>
       <li class="edition" lang="en">
         <img src="../assets/img/llibre-en.jpg" width="348" height="500" alt="" loading="lazy">
         <h3>Be a Bee</h3>
         <p class="edition__sub">Tips and Exercises to Organise your Hive</p>
         <p class="edition__lang" lang="es">En inglés</p>
-        <p class="edition__buy"><a class="btn btn--honey" href="https://www.amazon.es/dp/B0DRSPYVRX" rel="noopener" lang="es">Paperback</a></p>
+        <p class="edition__buy"><a class="btn btn--honey" href="https://www.amazon.es/dp/B0DRSPYVRX" rel="noopener" lang="es">Papel</a></p>
       </li>
     </ul>
   </div>
@@ -159,15 +215,16 @@
 <footer class="foot">
   <div class="wrap foot__in">
     <div>
-      <a class="brand" href="./"><img src="../assets/img/abella.svg" alt="" width="120" height="100"><span>Ser una abeja</span></a>
+      <a class="brand" href="./"><img src="../assets/img/abella-groga.webp" alt="" width="300" height="303"><span>Ser una abeja</span></a>
       <p class="foot__mail">Escribe a Gemma: <a href="mailto:hola@ser-una-abella.cat">hola@ser-una-abella.cat</a></p>
     </div>
     <nav class="langs" aria-label="Idioma"><a href="../" hreflang="ca" lang="ca" title="Català">CA</a><span aria-current="true" lang="es" title="Castellano">ES</span><a href="../en/" hreflang="en" lang="en" title="English">EN</a></nav>
-    <p class="foot__small">© 2026 Gemma Grau. Ilustraciones del libro: Mariona Grau. Objetos del juego: Fluent Emoji de Microsoft (licencia MIT). Tipografías: Fira Sans y Literata (licencia OFL).</p>
+    <p class="foot__small">© 2026 Gemma Grau. Ilustraciones: Mariona Grau. Tipografías: Fira Sans y Literata (licencia OFL).</p>
   </div>
 </footer>
 <script src="../assets/js/rusc-engine.js" defer></script>
 <script src="../assets/js/rusc-levels.js" defer></script>
+<script src="../assets/js/rusc-objects.js" defer></script>
 <script src="../assets/js/rusc.js" defer></script>
 </body>
 </html>
