@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Propostes de portada · Ser una abella</title>
+<style>
+  @font-face { font-family: "Fraunces"; src: url("fonts/Fraunces-VF.ttf") format("truetype"); font-weight: 100 900; }
+  @font-face { font-family: "Fraunces"; src: url("fonts/Fraunces-Italic-VF.ttf") format("truetype"); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/DMSans-VF.ttf") format("truetype"); font-weight: 100 1000; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/DMSans-Italic-VF.ttf") format("truetype"); font-weight: 100 1000; font-style: italic; }
+  :root { --ink: #2A2118; --soft: #6A5A48; --paper: #FFF9EE; --card: #FFFFFF; --honey: #F5BD39; --honey-deep: #C77E0A; --line: #EADFCB; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  header { padding: 72px 0 40px; }
+  .kicker { margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--honey-deep); }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "opsz" 72; line-height: 1.12; margin: 0; }
+  h1 { font-size: clamp(38px, 5.6vw, 64px); font-weight: 750; letter-spacing: -1px; max-width: 16ch; }
+  h2 { font-size: 36px; font-weight: 700; letter-spacing: -.5px; margin: 0 0 18px; }
+  h3 { font-size: 24px; font-weight: 700; margin: 0 0 8px; }
+  .lead { font-size: 21px; color: var(--soft); max-width: 60ch; margin: 18px 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 28px; }
+  nav a { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; }
+  nav a:hover { border-color: var(--honey); }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  p { margin: 0 0 14px; max-width: 70ch; }
+  a { color: var(--honey-deep); }
+  ul { margin: 0 0 14px; padding-left: 22px; max-width: 72ch; }
+  li { margin: 0 0 8px; }
+  .tldr { background: var(--ink); color: #FFF3D6; border-radius: 20px; padding: 28px 32px; margin: 8px 0 0; }
+  .tldr h2 { color: #FFF3D6; font-size: 26px; margin-bottom: 10px; }
+  .tldr p { max-width: none; margin: 0 0 8px; font-size: 19px; }
+  .tldr strong { color: var(--honey); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+  .box h3 { font-size: 20px; }
+  .box ul { margin: 0; }
+  figure { margin: 0; }
+  img { max-width: 100%; height: auto; display: block; }
+  .shot { border-radius: 14px; box-shadow: 0 1px 2px rgba(42,33,24,.1), 0 18px 40px -22px rgba(42,33,24,.45); }
+  figcaption { font-size: 15px; color: var(--soft); margin-top: 10px; }
+  .personas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+  .persona .who { font-size: 14px; font-weight: 700; color: var(--honey-deep); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .persona p { font-size: 16px; margin-bottom: 8px; }
+  .persona .needs { font-size: 15px; background: #FFF4DA; border-radius: 10px; padding: 8px 12px; margin: 0; }
+  .concept { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: start; padding: 26px 0; border-bottom: 1px dashed var(--line); }
+  .concept:last-child { border-bottom: 0; }
+  .concept img { border-radius: 8px; box-shadow: 0 1px 2px rgba(42,33,24,.12), 0 16px 34px -18px rgba(42,33,24,.5); }
+  .concept dl { margin: 12px 0 0; display: grid; grid-template-columns: 112px 1fr; gap: 6px 14px; font-size: 16.5px; }
+  .concept dt { font-weight: 700; }
+  .concept dd { margin: 0; }
+  .badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--honey); color: var(--ink); vertical-align: middle; margin-left: 8px; letter-spacing: .3px; }
+  .badge.alt { background: #E9DCC4; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 46px; margin-bottom: 16px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--honey); font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  table { border-collapse: collapse; font-size: 16px; margin: 6px 0 16px; }
+  td, th { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 700; }
+  .src { font-size: 14px; color: var(--soft); }
+  .src a { word-break: break-all; }
+  footer { padding: 36px 0 70px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .two, .personas { grid-template-columns: 1fr; }
+    .concept { grid-template-columns: 1fr; }
+    .concept img { max-width: 320px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Propostes de portada · desembre de 2026</p>
+  <h1>Una portada que digui casa, ordre i abella alhora</h1>
+  <p class="lead">Sis propostes de portada per a <em>Ser una abella</em>, de la Gemma Grau, cinc reversions de la portada d’ara i la recerca que les sosté. Són direcció d’art feta en vector: la il·lustració definitiva seria de la Mariona Grau, amb el seu traç.</p>
+  <nav>
+    <a href="#actual">La portada actual</a><a href="#lectors">Qui el compraria</a><a href="#mercat">Què fa el gènere</a>
+    <a href="#propostes">Les sis propostes</a><a href="#reversions">Reversions de l’actual</a><a href="#miniatures">Prova de miniatures</a><a href="#idiomes">CA · ES · EN</a>
+    <a href="#recomanacio">Recomanació</a><a href="#passos">Pròxims passos</a>
+  </nav>
+  <div class="tldr" style="margin-top:34px">
+    <h2>En resum</h2>
+    <p>La recomanació és <strong>C · La casa-rusc</strong>, i <strong>D · Una cel·la</strong> com a alternativa prudent.</p>
+    <p>Si es vol conservar la portada d’ara, hi ha cinc <a href="#reversions" style="color:#F5BD39">reversions</a> que la mantenen i hi afegeixen una sola idea; la més completa és la <strong>R2</strong>, amb la prestatgeria de l’A.</p>
+    <p>No cal tocar ni el títol ni el subtítol (al llibre en paper no es poden canviar sense fer-ne una edició nova): la promesa hi entra com a lema, «Endreça la teva casa, endreça la teva vida».</p>
+  </div>
+</header>
+
+<section id="actual">
+  <h2>La portada actual: el que ja funciona i on hi ha marge</h2>
+  <figure><img class="shot" src="img/montatge-actual.jpg" alt="Les portades actuals en català (ebook i paper), castellà i anglès" width="1800" height="664"><figcaption>Les portades d’ara: ebook i paper en català, castellà i anglès.</figcaption></figure>
+  <div class="two" style="margin-top:26px">
+    <div class="box">
+      <h3>Ja funciona</h3>
+      <ul>
+        <li>El groc mel destaca: les portades del gènere són gairebé totes blanques o pastel.</li>
+        <li>El títol es llegeix fins i tot a 75 px d’amplada.</li>
+        <li>L’abella de la Mariona té personalitat i es recorda.</li>
+        <li>Les tres edicions fan sèrie.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>On hi ha marge</h3>
+      <ul>
+        <li>No diu de què va: «abella» i «rusc» són metàfores que el llibre explica, però qui passa de pressa encara no les sap, i pot pensar en un llibre infantil o d’apicultura.</li>
+        <li>El subtítol i el nom de l’autora no es llegeixen en miniatura.</li>
+        <li>No es veu que és un quadern pràctic, amb exercicis i plantilles, que és el gran valor del llibre.</li>
+        <li>L’abella és petita i no fa res: podria ser la protagonista.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="lectors">
+  <h2>Qui el compraria</h2>
+  <div class="personas">
+    <div class="box persona">
+      <div class="who">La Núria, 41 anys · Sabadell</div>
+      <p>Feina, criatures i una casa que se li menja. Ha provat trucs d’Instagram i el mètode Kondo, però no se’ls ha fet seus. Vol un mètode pas a pas, amb humor i sense culpa, i li agrada escriure al llibre.</p>
+      <p class="needs">La portada li ha de dir: <strong>casa, mètode pràctic, calidesa.</strong></p>
+    </div>
+    <div class="box persona">
+      <div class="who">La Montse i en Jordi, 60 anys · Girona</div>
+      <p>Els fills ja no hi viuen: volen alliberar espai, o es muden. El que més els costa són els records i les coses heretades. Busquen calma i un criteri per decidir què es queda.</p>
+      <p class="needs">La portada els ha de dir: <strong>serenitat, claredat, un llibre per a adults.</strong></p>
+    </div>
+    <div class="box persona">
+      <div class="who">La Laia, 29 anys · Barcelona</div>
+      <p>Primer pis, segueix comptes d’hàbits i d’interiorisme, i li encanten les plantilles. També el compraria per regalar-lo a una amiga desordenada.</p>
+      <p class="needs">La portada li ha de dir: <strong>bonic, modern, digne d’Instagram.</strong></p>
+    </div>
+  </div>
+  <p><strong>En castellà</strong>, el lector compara amb La Ordenatriz i Marie Kondo i espera una promesa explícita; «Cuaderno de ejercicios» és un format que ja coneix. <strong>En anglès</strong>, l’angle de la Gemma («no vaig néixer endreçada») connecta amb autores que es declaren desordenades, com Dana K. White.</p>
+</section>
+
+<section id="mercat">
+  <h2>Què fa el gènere</h2>
+  <p>He mirat deu cobertes de referència en català, castellà i anglès (Kondo, La Ordenatriz, <em>Swedish Death Cleaning</em>, <em>Tidy Up Your Life</em>, <em>Organized Living</em>, <em>Outer Order, Inner Calm</em>, <em>Goodbye, Things</em>, <em>Hábitos atómicos</em>…). El que es repeteix:</p>
+  <ul>
+    <li><strong>Fons clars.</strong> Les deu són blanques, crema o pastel. Una portada fosca, o d’un groc ben saturat, sobresurt a la fila.</li>
+    <li><strong>La casa hi surt.</strong> Una casa feta de blocs o d’objectes, icones de feines de casa, una cuina, una tassa en un prestatge.</li>
+    <li><strong>Promesa explícita, de resultat.</strong> «Posa ordre a casa teva… i a la teva vida!» (Kondo en català), «Pequeños trucos para solucionar grandes desastres» (La Ordenatriz), «Declutter &amp; organize to make more room for happiness» (Rubin).</li>
+    <li><strong>Lletra gran, poques coses.</strong> En no-ficció, la coberta més segura és tipogràfica amb una sola imatge, i cada element que s’hi afegeix resta llegibilitat en miniatura.</li>
+    <li><strong>Colors optimistes</strong> per a l’autoajuda, i la prova de miniatura (100–160 px) com a filtre obligat.</li>
+  </ul>
+  <p class="src">Fonts i detalls a <a href="recerca.md">recerca.md</a>. Per exemple: <a href="https://www.planetadelibros.com/libro-limpieza-orden-y-felicidad/355355">Planeta (La Ordenatriz)</a>, <a href="https://www.casadellibro.com/libro-la-magia-de-l-ordre/9788416154579/2655117">Casa del Libro (Kondo, en català)</a>, <a href="https://bookauthority.org/books/best-selling-home-organization-books">BookAuthority</a>, <a href="https://reedsy.com/resources/book-covers/self-help/">Reedsy</a>, <a href="https://www.bookwriter.vip/cover-thumbnail-legibility-test">prova de miniatura</a>, <a href="https://kdp.amazon.com/en_US/help/topic/G6GTK3T3NUHKLEFX">KDP</a>.</p>
+</section>
+
+<section id="propostes">
+  <h2>Les sis propostes</h2>
+  <p>Totes mantenen el títol, el subtítol oficial i el nom de l’autora, i hi afegeixen la promesa com a lema. Cadascuna prova una estratègia diferent.</p>
+  <figure style="margin:22px 0 10px"><img class="shot" src="img/contactes.jpg" alt="Les sis propostes de portada juntes" width="1488" height="1760"></figure>
+
+  <div class="concept">
+    <img src="img/A-rusc-ca.jpg" alt="Proposta A" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>A · Del caos a l’ordre</h3>
+      <p>El rusc es converteix en una prestatgeria de casa: a l’esquerra, el desordre; a la dreta, cada cosa al seu lloc. Al mig hi ha una plantilla amb caselles, i l’abella hi porta una samarreta plegada.</p>
+      <dl><dt>Per a qui</dt><dd>La Núria: vol veure la transformació i un mètode.</dd>
+      <dt>Què diu</dt><dd>Casa, abans i després, exercicis.</dd>
+      <dt>Risc</dt><dd>És la més convencional del gènere, i a 75 px el detall es perd.</dd></dl>
+    </div>
+  </div>
+  <div class="concept">
+    <img src="img/B-calaix-ca.jpg" alt="Proposta B" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>B · El calaix</h3>
+      <p>Un calaix vist des de dalt amb un organitzador en forma de rusc, ple de roba enrotllada i ordenada per colors. L’abella hi col·loca l’última peça.</p>
+      <dl><dt>Per a qui</dt><dd>La Laia, i qui ja coneix el plegat a la japonesa.</dd>
+      <dt>Què diu</dt><dd>L’ordre que dona gust de mirar, i la roba plegada diferent.</dd>
+      <dt>Risc</dt><dd>La casa no hi surt, i si el dibuix no és clar els rotllos poden semblar caramels.</dd></dl>
+    </div>
+  </div>
+  <div class="concept">
+    <img src="img/C-casa-ca.jpg" alt="Proposta C" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>C · La casa-rusc <span class="badge">Primera opció</span></h3>
+      <p>Una casa feta de cel·les de rusc, encesa de nit, amb un racó endreçat a cada finestra. Explica la metàfora sencera en una sola imatge: la teva casa és el teu rusc.</p>
+      <dl><dt>Per a qui</dt><dd>Tots tres perfils, i qui el compra per regalar.</dd>
+      <dt>Què diu</dt><dd>Llar, calidesa, ordre i abella, tot alhora.</dd>
+      <dt>Risc</dt><dd>Un fons fosc pot semblar més seriós; la llum càlida i les abelles mantenen el to amable.</dd></dl>
+    </div>
+  </div>
+  <div class="concept">
+    <img src="img/D-cella-ca.jpg" alt="Proposta D" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>D · Una cel·la <span class="badge alt">Alternativa prudent</span></h3>
+      <p>La portada actual, evolucionada: el mateix groc, el mateix títol condensat i l’abella de la Mariona, més gran. A dalt hi ha la promesa, el títol va dins d’una gran cel·la i el mètode es resumeix en tres xifres: 3 causes, 4 pilars, 5 criteris.</p>
+      <dl><dt>Per a qui</dt><dd>Qui ja coneix el llibre, i qui busca un mètode estructurat.</dd>
+      <dt>Què diu</dt><dd>Mètode, claredat, continuïtat de la sèrie.</dd>
+      <dt>Risc</dt><dd>Canvia poc, i és el text qui ha de dir «casa».</dd></dl>
+    </div>
+  </div>
+  <div class="concept">
+    <img src="img/E-abans-despres-ca.jpg" alt="Proposta E" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>E · Abans i després</h3>
+      <p>A dalt, el caos i una nota enganxada amb la frase de la Gemma: «Hi ha persones que neixen endreçades. Jo no.». A baix, el rusc endreçat.</p>
+      <dl><dt>Per a qui</dt><dd>Qui es reconeix desordenat. Molt bona per a l’edició anglesa.</dd>
+      <dt>Què diu</dt><dd>Humor, empatia, transformació.</dd>
+      <dt>Risc</dt><dd>És la més carregada: en miniatura costa més de llegir.</dd></dl>
+    </div>
+  </div>
+  <div class="concept">
+    <img src="img/F-abella-ca.jpg" alt="Proposta F" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>F · L’abella feinera</h3>
+      <p>L’abella, gran i protagonista, porta roba plegada entre dues capses, GUARDAR i DONAR: els criteris de selecció del llibre.</p>
+      <dl><dt>Per a qui</dt><dd>La Laia, les xarxes socials i qui busca un regal.</dd>
+      <dt>Què diu</dt><dd>Proximitat, decidir què es queda, un personatge de marca.</dd>
+      <dt>Risc</dt><dd>Pot semblar infantil si la tipografia i els colors no són prou adults.</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section id="reversions">
+  <h2>Reversions: la portada d’ara, millorada</h2>
+  <p>Cinc variacions que parteixen de la portada actual. Conserven el que ja funciona (el groc, el rusc de línia fina, el títol en pal sec i l’abella de línia) i cadascuna hi afegeix una sola idea de les propostes. És el camí de menys risc: la Gemma no perd la imatge que ja té, i la sèrie en tres idiomes es pot refer de pressa.</p>
+  <figure style="margin:22px 0 10px"><img class="shot" src="img/reversions.jpg" alt="La portada actual i les cinc reversions" width="1488" height="1800"></figure>
+
+  <div class="concept">
+    <img src="img/R1-afinada-ca.jpg" alt="Reversió R1" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>R1 · L’actual, afinada</h3>
+      <p>La mateixa portada amb tres canvis: el lema «Endreça la teva casa, endreça la teva vida» en dues etiquetes de retoladora (l’eina de qui endreça), el títol més gran i l’abella fent de protagonista.</p>
+      <dl><dt>Què guanya</dt><dd>Diu de què va el llibre sense cap dibuix nou, i es llegeix millor en miniatura.</dd>
+      <dt>Feina</dt><dd>Mínima: el disseny d’ara i l’abella de la Mariona, més gran.</dd></dl>
+    </div>
+  </div>
+  <div class="concept">
+    <img src="img/R2-prestatgeria-ca.jpg" alt="Reversió R2" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>R2 · Amb la prestatgeria de l’A <span class="badge">La més completa</span></h3>
+      <p>La prestatgeria de l’A dins la portada d’ara: el rusc fet prestatges, amb el desordre a l’esquerra i cada cosa al seu lloc a la dreta, i l’abella que hi porta un llibre.</p>
+      <dl><dt>Què guanya</dt><dd>Explica d’un cop d’ull que és un llibre per endreçar la casa, i amb exercicis (la plantilla del mig).</dd>
+      <dt>Feina</dt><dd>Una il·lustració nova de la Mariona; la resta no canvia.</dd></dl>
+    </div>
+  </div>
+  <div class="concept">
+    <img src="img/R3-jo-no-ca.jpg" alt="Reversió R3" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>R3 · Amb la frase de l’E</h3>
+      <p>La frase de la Gemma, «Hi ha persones que neixen endreçades. Jo no.», en una nota enganxada entre coses escampades. A baix, el rusc s’omple i cada cosa troba la seva cel·la.</p>
+      <dl><dt>Què guanya</dt><dd>La veu i l’humor de l’autora: el llibre sembla escrit per algú com tu.</dd>
+      <dt>Risc</dt><dd>És la més carregada, i a 75 px la nota ja no es llegeix.</dd></dl>
+    </div>
+  </div>
+  <div class="concept">
+    <img src="img/R4-negre-ca.jpg" alt="Reversió R4" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>R4 · L’actual en negre</h3>
+      <p>La R1 sobre negre, amb el títol i les etiquetes en groc mel.</p>
+      <dl><dt>Què guanya</dt><dd>És la que més destaca en una fila de resultats, on gairebé totes les portades són clares.</dd>
+      <dt>Risc</dt><dd>Més seriosa: perd una mica la calidesa del groc.</dd></dl>
+    </div>
+  </div>
+  <div class="concept">
+    <img src="img/R5-casa-ca.jpg" alt="Reversió R5" width="1600" height="2560" loading="lazy">
+    <div>
+      <h3>R5 · Amb la casa de la C</h3>
+      <p>La casa de la C, de dia i amb la portada d’ara: les cel·les del rusc fan una casa amb un racó endreçat a cada cel·la, i l’abella hi torna.</p>
+      <dl><dt>Què guanya</dt><dd>La metàfora sencera (la casa és el rusc) sense canviar d’identitat.</dd>
+      <dt>Feina</dt><dd>Una il·lustració nova, més senzilla que la de la C.</dd></dl>
+    </div>
+  </div>
+
+  <figure style="margin:26px 0 10px"><img class="shot" src="img/prova-miniatures-reversions.jpg" alt="Prova de miniatures de les reversions" width="3280" height="1384"><figcaption>Les reversions a 150 i 75 px, al costat de l’actual i de les propostes A, D i E.</figcaption></figure>
+  <p><strong>Si es vol conservar la imatge d’ara</strong>, la més completa és la <strong>R2</strong>: explica el llibre d’un cop d’ull i manté el groc, el títol i l’abella. La <strong>R1</strong> és el canvi mínim, i la <strong>R4</strong> la que més destaca. Les idees es poden combinar: per exemple, la R2 amb les etiquetes del lema de la R1.</p>
+</section>
+
+<section id="miniatures">
+  <h2>Prova de miniatures</h2>
+  <p>A Amazon, la majoria de gent veu la portada a mida de segell. Aquí hi ha la portada actual (emmarcada) i les sis propostes a 150 px i a 75 px d’amplada.</p>
+  <figure><img class="shot" src="img/prova-miniatures.jpg" alt="Fila de miniatures a 150 i 75 píxels" width="2580" height="1330"><figcaption>Totes aguanten el títol a 75 px. C i D són les que més destaquen: C perquè és l’única fosca en un gènere de portades clares, i D pel contrast de la cel·la blanca sobre el groc.</figcaption></figure>
+</section>
+
+<section id="idiomes">
+  <h2>Les dues més fortes, en català, castellà i anglès</h2>
+  <p>La composició no canvia d’un idioma a l’altre: només el text. Així les tres edicions fan sèrie i es reconeixen com a germanes.</p>
+  <figure><img class="shot" src="img/versions-es-en.jpg" alt="Propostes C i D en català, castellà i anglès" width="1400" height="1582"></figure>
+</section>
+
+<section id="recomanacio">
+  <h2>Recomanació</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Primera opció: C · La casa-rusc</h3>
+      <ul>
+        <li>És l’única que explica la metàfora d’un cop d’ull: casa i rusc en una sola imatge.</li>
+        <li>Destaca en una fila de portades clares, i el títol es llegeix a 75 px.</li>
+        <li>Funciona igual en els tres idiomes.</li>
+        <li>La Mariona la pot dibuixar amb el seu estil: casa, cel·les, abelles i objectes petits.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Alternativa: D · Una cel·la</h3>
+      <ul>
+        <li>És la de menys risc i menys feina: conserva la identitat i l’abella que ja existeixen.</li>
+        <li>Hi afegeix el que falta: la promesa i el mètode (3 · 4 · 5).</li>
+        <li>Es podria aplicar en pocs dies, i fins i tot fer servir de pas intermedi.</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:18px">Si la Gemma vol que l’abella sigui la cara de la marca a les xarxes, la <strong>F</strong> és la més adient. I per a l’edició anglesa val la pena tenir en compte la frase de la <strong>E</strong>.</p>
+</section>
+
+<section id="passos">
+  <h2>Pròxims passos</h2>
+  <ol class="steps">
+    <li><strong>Prova ràpida amb lectores.</strong> Ensenyar una fila de miniatures com la de dalt a deu persones del públic i preguntar-los, en cinc segons, quin llibre obririen i de què creuen que va.</li>
+    <li><strong>Encàrrec a la Mariona.</strong> Per a la C: una casa feta de cel·les vista de nit, cada cel·la encesa amb un racó endreçat (pots de mel, roba plegada, llibres, una planta, un llum, la porta), tres abelles amb la seva cara de sempre, i espai lliure per al títol (a dalt) i per a l’autora (a baix). Per a la D: reaprofitar l’abella actual, més gran.</li>
+    <li><strong>Començar pel Kindle.</strong> La coberta de l’ebook es pot canviar quan es vulgui. Deixar-la quatre o sis setmanes i comparar vendes i clics; si fa anuncis a Amazon, provar-hi les dues portades.</li>
+    <li><strong>No tocar títol, subtítol ni autora.</strong> Al llibre en paper no es poden canviar sense fer una edició nova, amb ISBN nou, i les ressenyes podrien no passar-hi. La coberta, en canvi, sí que es pot substituir. El lema va a part.</li>
+    <li><strong>Fitxers per a KDP.</strong> Vegeu la taula de sota. Abans de maquetar, cal confirmar al tauler de KDP la mida de pàgina i el tipus de paper, i descarregar-ne la plantilla de coberta.</li>
+    <li><strong>Sèrie.</strong> La mateixa composició i els mateixos colors en català, castellà i anglès; només canvia el text.</li>
+  </ol>
+  <table>
+    <tr><th>Ebook (Kindle)</th><td>1600 × 2560 px, proporció 1,6:1, JPG en RGB.</td></tr>
+    <tr><th>Mida de pàgina</th><td>Probablement 6,69″ × 9,61″ (17 × 24,4 cm): és la mida estàndard de KDP que coincideix amb la proporció de la imatge del llibre en paper. Cal confirmar-ho.</td></tr>
+    <tr><th>Llom (205 pàgines)</th><td>0,4617″ (11,7 mm) en paper blanc, o 0,5125″ (13 mm) en crema. Hi cap text, amb 1,6 mm de marge.</td></tr>
+    <tr><th>Coberta sencera</th><td>Sang + contraportada + llom + portada + sang. Amb 6,69″ × 9,61″ i paper blanc, fa 14,092″ × 9,86″ (4228 × 2958 px a 300 ppp).</td></tr>
+  </table>
+  <p class="src">Fonts: <a href="https://kdp.amazon.com/en_US/help/topic/G6GTK3T3NUHKLEFX">KDP, coberta de l’ebook</a> · <a href="https://kdp.amazon.com/en_US/help/topic/G201953020">KDP, coberta i llom del llibre en paper</a> · <a href="https://kdp.amazon.com/help/topic/GVBQ3CMEQW3W2VL6">KDP, mides de pàgina</a> · <a href="https://kdp.amazon.com/en_US/help/topic/GW7J4WEKBVU25YEC">KDP, edicions noves</a> · <a href="https://kdp.amazon.com/en_US/help/topic/G200965970">KDP, actualitzar el contingut</a>.</p>
+</section>
+
+<footer>
+  <p>Les portades són HTML i SVG (carpeta <code>src/</code>) i es tornen a generar amb <code>src/render.sh</code>. Les imatges finals són a <code>png/</code>. Tipografies lliures (llicència OFL), allotjades en local: Fraunces, Young Serif, Bricolage Grotesque, Instrument Serif, DM Sans i Caveat.</p>
+</footer>
+
+</div>
+</body>
+</html>
