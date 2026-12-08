@@ -23,9 +23,9 @@
     shape: "barret",
     at: [[2,0],[4,0],[1,1],[3,1],[5,1],[0,2],[6,2]],
     boards: [
-      { cells: ["eab","add","bbe","fe.","cdc",".f.","acf"], par: 13 },
-      { cells: ["eab","fcd","cbe","abf","fdc","..e","a.d"], par: 14 },
-      { cells: ["fcf","aef","..c","ea.","dbb","dcd","abe"], par: 13 },
+      { cells: ["faf","a.a","edb","bcc","cee","dd.","bf."], par: 10 },
+      { cells: ["ede","aca","fbe","bfa","fc.","dbd",".c."], par: 10 },
+      { cells: ["ff.",".fa",".cb","ada","eeb","bcc","dde"], par: 10 },
     ],
   },
   {
@@ -33,9 +33,9 @@
     shape: "mirall",
     at: [[1,0],[3,0],[4,1],[3,2],[1,2],[0,1]],
     boards: [
-      { cells: [".eb","ee.","ac.","dcb","cba","dda"], par: 13 },
-      { cells: ["c.d",".bc","ea.","dee","bdb","aca"], par: 13 },
-      { cells: ["c.d","ae.","bcc","e.b","add","bae"], par: 14 },
+      { cells: ["cee","bbd",".dc","bca","a.a","d.e"], par: 11 },
+      { cells: ["ccd","a.b","ebe","ead","a.c",".db"], par: 12 },
+      { cells: ["adc","b.c","cab","bd.","eed",".ae"], par: 12 },
     ],
   },
   {
@@ -43,9 +43,9 @@
     shape: "paella",
     at: [[1,0],[3,0],[4,1],[3,2],[1,2],[0,1],[6,1]],
     boards: [
-      { cells: ["aab",".af","c.f","ecd","e.f","ceb","dbd"], par: 15 },
-      { cells: ["cba","d.a","cd.","efd","bf.","eeb","caf"], par: 16 },
-      { cells: ["b.e","add","fbc",".fa","bec","e.d","fca"], par: 16 },
+      { cells: ["bde","cee",".aa","dff","afc","c.d","bb."], par: 14 },
+      { cells: [".aa","d.b","fbf","dfe","bec",".ca","dce"], par: 14 },
+      { cells: ["cef","e.d","bd.","dba","fcc","feb","a.a"], par: 14 },
     ],
   },
   {
@@ -55,7 +55,7 @@
     boards: [
       { cells: ["ffc","dab","d.b","dcf","eba","e.e","c.a"], par: 16 },
       { cells: ["eba","cdc","dbd","fa.","abf","eef","..c"], par: 16 },
-      { cells: ["aea","bae","fbb","ced","..c",".fc","dfd"], par: 17 },
+      { cells: ["ca.","cfe","ecb","d.e","ffd","adb","ab."], par: 15 },
     ],
   },
   {

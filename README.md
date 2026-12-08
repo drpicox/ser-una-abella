@@ -65,7 +65,21 @@ Les regles són la variant que va proposar la Gemma:
 
 Sobre l'última regla: la proposta deia que la peça gran es pot moure per poder moure les petites. Si només pogués anar a una cel·la buida, el joc s'encallaria molt sovint (en proves, unes nou partides de cada deu). Si canvia de lloc amb les coses de la cel·la del costat, no s'encalla.
 
-Cada tauler està comprovat: el solucionador en troba el mínim de moviments, i un jugador maldestre el juga 200 vegades sense quedar-se mai encallat. Si tot i així algú arriba a un carreró sense sortida, el joc ho detecta i li proposa desfer l'últim moviment o tornar a començar el nivell.
+Amb aquesta regla no s'ha trobat cap manera d'encallar el joc. Una peça endreçada no tanca el pas a res, perquè sempre pot anar a la cel·la de la cosa que vol passar. S'ha buscat de tres maneres:
+
+- Cada tauler el juguen 300 vegades un jugador maldestre i un que endreça primer el mig.
+- `node tools/dead-ends.mjs` prova totes les posicions possibles amb poques cel·les sense peça gran, en cada forma de tauler (361.336 posicions, uns 20 segons), i en cap no queda sense sortida.
+- Una mostra de 3,6 milions de posicions a l'atzar tampoc no en té cap.
+
+Si tot i així algú arribés a un carreró sense sortida, el joc ho detectaria i li proposaria desfer l'últim moviment o tornar a començar el nivell.
+
+La dificultat puja a poc a poc: el mínim de moviments va de 7 o 8 al primer nivell fins a 19 al darrer, uns dos més per nivell. Cada nivell ensenya una cosa:
+
+- **Nivell 1:** a ajuntar tres coses.
+- **Nivell 2:** que les peces endreçades també es mouen. La manera més curta de resoldre el primer tauler en mou alguna.
+- **Nivell 3:** que la cel·la de més serveix de pas.
+
+Qui intenta deixar una cosa en una cel·la endreçada del costat, arrossegant-la o tocant-la, veu un text que diu que la peça es pot moure, i una animació amb la jugada que el deixa passar.
 
 En guanyar, les peces fan una reverència, al voltant del rusc surten flors dels colors del nivell i una abella hi passa volant, tot a poc a poc. Després surt una targeta amb una idea del llibre: les tres causes del desordre, els quatre pilars, els cinc criteris, l'ordre de les sessions… Només el titular, sense explicar-ne el contingut, amb un detall del llibre (els exercicis, les plantilles) i un enllaç: comprar el llibre, apuntar-se al butlletí o anar a una secció de la web. Sempre hi ha el botó «Següent nivell», i al final «Torna a començar», amb taulers nous.
 
@@ -73,12 +87,15 @@ Es juga amb el ratolí (arrossegant), amb el dit (tocant la cosa i després la c
 
 Una adreça pot obrir un nivell: `joc/?nivell=3` obre el tercer i desbloqueja els d'abans. El catàleg ho fa servir per anar directament a cada nivell.
 
-Per tornar a fer els taulers (triga uns minuts):
+Per tornar a fer els taulers (triga uns segons):
 
 ```sh
 node tools/levels.mjs            # escriu assets/js/rusc-levels.js
 node tools/levels.mjs --report   # només diu com han sortit, sense escriure res
+node tools/dead-ends.mjs         # si es canvia la forma d'algun tauler: comprova que no s'encalli
 ```
+
+Després, `node tools/build.mjs`, perquè les pàgines demanin els taulers nous.
 
 Per tornar a fer les icones i les imatges per compartir: `sh tools/images.sh` (necessita Google Chrome i ImageMagick).
 

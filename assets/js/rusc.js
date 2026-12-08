@@ -58,7 +58,7 @@ const WORDS = {
     sound: "So",
     teach: [
       ["Ajunta tres coses iguals en una cel·la.", "Cada cosa només pot anar a una cel·la del costat."],
-      ["Les peces endreçades també es mouen: canvien de lloc amb la cel·la del costat."],
+      ["Les peces endreçades també es mouen: porta'n una a la cel·la del costat i el que hi hagi passarà a la seva."],
       ["Sempre hi ha una cel·la més que coses diferents: fes-la servir de pas."],
     ],
     taught: "Endreçat! Cada peça endreçada ocupa tota la cel·la.",
@@ -70,6 +70,7 @@ const WORDS = {
     far: "Només a una cel·la del costat.",
     full: "Aquesta cel·la és plena.",
     big: "Aquí ja hi ha una peça endreçada.",
+    bigTip: "Aquí ja hi ha una peça endreçada, però la pots moure: porta-la a la cel·la del costat i el que hi hagi passarà a la seva.",
     folded: (x) => `Fet! ${x}, al seu lloc.`,
     won: (n) => `Nivell endreçat en ${n} moviments.`,
     inMoves: (n) => (n === 1 ? "En 1 moviment." : `En ${n} moviments.`),
@@ -105,7 +106,7 @@ const WORDS = {
     sound: "Sonido",
     teach: [
       ["Junta tres cosas iguales en una celda.", "Cada cosa solo puede ir a una celda de al lado."],
-      ["Las piezas ordenadas también se mueven: cambian de sitio con la celda de al lado."],
+      ["Las piezas ordenadas también se mueven: lleva una a la celda de al lado y lo que haya pasará a la suya."],
       ["Siempre hay una celda más que cosas distintas: úsala de paso."],
     ],
     taught: "¡Ordenado! Cada pieza ordenada ocupa toda la celda.",
@@ -117,6 +118,7 @@ const WORDS = {
     far: "Solo a una celda de al lado.",
     full: "Esta celda está llena.",
     big: "Aquí ya hay una pieza ordenada.",
+    bigTip: "Aquí ya hay una pieza ordenada, pero puedes moverla: llévala a la celda de al lado y lo que haya pasará a la suya.",
     folded: (x) => `¡Hecho! ${x}, en su sitio.`,
     won: (n) => `Nivel ordenado en ${n} movimientos.`,
     inMoves: (n) => (n === 1 ? "En 1 movimiento." : `En ${n} movimientos.`),
@@ -152,7 +154,7 @@ const WORDS = {
     sound: "Sound",
     teach: [
       ["Put three of a kind in one cell.", "Things only move to a cell next door."],
-      ["Tidy pieces move too: they swap places with the cell next door."],
+      ["Tidy pieces move too: take one to the cell next door and whatever is there moves into its cell."],
       ["There is always one cell more than kinds of thing: use it to get past."],
     ],
     taught: "Tidy! A tidy piece fills the whole cell.",
@@ -164,6 +166,7 @@ const WORDS = {
     far: "Only to a cell next door.",
     full: "That cell is full.",
     big: "There's a tidy piece there already.",
+    bigTip: "This cell is already tidy, but you can move its piece: take it next door and whatever is there moves into its cell.",
     folded: (x) => `Done! ${x}, in its place.`,
     won: (n) => `Level tidied in ${n} moves.`,
     inMoves: (n) => (n === 1 ? "In 1 move." : `In ${n} moves.`),
@@ -833,10 +836,36 @@ function load(i, opts) {
   emit("level", { level: i, room: level.room });
 }
 
+let tipBack = null;   // what the hint line said before a tip took it over
+
 function teach() {
+  tipBack = null;
   const lines = T.teach[index];
   hintEl.textContent = lines ? lines.join(" ") : "";
   hintEl.hidden = !lines;
+}
+
+// A tip in the hint line, for a while: the next move that works puts back what it said.
+function tip(text) {
+  if (!tipBack) tipBack = { text: hintEl.textContent, hidden: hintEl.hidden };
+  hintEl.textContent = text;
+  hintEl.hidden = false;
+}
+function untip() {
+  if (!tipBack) return;
+  hintEl.textContent = tipBack.text;
+  hintEl.hidden = tipBack.hidden;
+  tipBack = null;
+}
+
+// A small thing can't go into a tidy cell, but the tidy piece can come over to the
+// thing's cell, and the things there go into the tidy piece's cell. When someone
+// bumps into a tidy cell, say so and show that move, until they touch the board again.
+function showWayThrough(from, to) {
+  tip(T.bigTip);
+  clearTimeout(hintTimer);
+  hintAnim = { from: to, slot: -1, to: from, t0: performance.now() };
+  kick();
 }
 
 function scheduleHint() {
@@ -865,19 +894,23 @@ function nameOf(cell, slot) {
   return slot < 0 ? T.bigName(thingName(it.kind)) : thingName(it.kind);
 }
 
-function refuse(reason, to) {
+// from and slot: what was being moved (slot -1 for a big piece), when known.
+function refuse(reason, to, from, slot) {
   if (!reason || reason === "same" || reason === "nothing") return;
   Sound.nope();
-  say(T[reason] || "");
+  const wayThrough = reason === "big" && from >= 0 && slot >= 0;
+  say(wayThrough ? T.bigTip : T[reason] || "");
   if (to >= 0) flashes.push({ cell: to, t0: performance.now(), dur: 520 });
-  if (index < 2 && reason === "far") { hintEl.textContent = T.far; hintEl.hidden = false; }
+  if (wayThrough) showWayThrough(from, to);
+  else if (index < 2 && reason === "far") tip(T.far);
   kick();
 }
 
 function tryMove(from, slot, to, toSlot, how) {
   if (finished) return false;
   const reason = E.why(game, from, slot, to);
-  if (reason) { refuse(reason, to); return false; }
+  if (reason) { refuse(reason, to, from, slot); return false; }
+  untip();
   history.push(E.clone(game));
   const name = nameOf(from, slot);
   const it = slot < 0 ? game.cells[from].big : game.cells[from].slots[slot];
@@ -1018,18 +1051,23 @@ function endDrag(e, cancelled) {
   if (!d.moved) {
     if (cancelled) return;
     // A tap on a thing: put down what you hold here if you can, else hold this.
+    let through = -1;
     if (selected && selected.cell !== d.from) {
       const from = selected;
       const reason = E.why(game, from.cell, from.slot, d.from);
       if (!reason) { selected = null; tryMove(from.cell, from.slot, d.from, nearestFree(d.from, d.sx, d.sy), "tap"); kick(); return; }
-      if (reason === "full" && from.slot >= 0 && E.touching(game, from.cell, d.from)) { refuse(reason, d.from); kick(); return; }
+      if (reason === "full" && from.slot >= 0 && E.touching(game, from.cell, d.from)) { refuse(reason, d.from, from.cell, from.slot); kick(); return; }
+      // Holding a thing and touching the tidy cell next door: its piece gets picked up
+      // instead, and the tip shows where it can go.
+      if (reason === "big" && from.slot >= 0 && E.touching(game, from.cell, d.from)) through = from.cell;
     }
     if (selected && selected.cell === d.from && selected.slot === d.slot) selected = null;
     else {
       selected = { cell: d.from, slot: d.slot };
       Sound.pick();
-      say(T.picked(nameOf(d.from, d.slot)));
+      say(T.picked(nameOf(d.from, d.slot)) + (through >= 0 ? " " + T.bigTip : ""));
     }
+    if (through >= 0) showWayThrough(through, d.from);
     kick();
     return;
   }
@@ -1040,7 +1078,7 @@ function endDrag(e, cancelled) {
     tryMove(d.from, d.slot, to, nearestFree(to, p.x, p.y), "drag");
     drag = null;
   } else {
-    if (to >= 0 && to !== d.from) refuse(E.why(game, d.from, d.slot, to), to);
+    if (to >= 0 && to !== d.from) refuse(E.why(game, d.from, d.slot, to), to, d.from, d.slot);
     if (d.view) { d.view.x = d.x; d.view.y = d.y; }
   }
   kick();
@@ -1070,7 +1108,7 @@ canvas.addEventListener("keydown", (e) => {
     if (selected && selected.cell !== focusCell) {
       const from = selected;
       if (E.canMove(game, from.cell, from.slot, focusCell)) { selected = null; tryMove(from.cell, from.slot, focusCell, null, "tap"); }
-      else refuse(E.why(game, from.cell, from.slot, focusCell), focusCell);
+      else refuse(E.why(game, from.cell, from.slot, focusCell), focusCell, from.cell, from.slot);
     } else {
       const choices = cell.big ? [-1] : cell.slots.map((t, i) => (t ? i : null)).filter((i) => i !== null);
       const here = selected && selected.cell === focusCell ? choices.indexOf(selected.slot) : -1;
