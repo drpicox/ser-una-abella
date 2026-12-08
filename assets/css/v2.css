@@ -1,129 +1,200 @@
 /* ===========================================================
-   «Respira» · a calmer version of the same page
+   «Respira» — the same book, with room around everything.
 
-   Same book, same honey and the same black condensed capitals,
-   with room around everything: one idea per section, a narrow
-   measure for reading, and the honeycomb kept for the two places
-   that are a hive — the game and the foot of the page.
+   Bigger type and fewer things at a time, but every section
+   still holds something to look at: the cover, the three
+   numbers, a worksheet, the bee. Sections use the whole width
+   on a twelve-column grid, so the air is between ideas, not
+   beside them. Honey marks the three moments that matter:
+   the game, what you will learn, and the foot of the page.
    Loaded after site.css; only adds classes that start with r-.
    =========================================================== */
 
 .r-page {
-  --crema: #FFFAF0;
-  --linia: rgba(28, 23, 16, 0.14);
-  --aire: clamp(5.5rem, 14vw, 10rem);
+  --aire: clamp(4.5rem, 10vw, 8.5rem);
+  --gap: clamp(1rem, 2.4vw, 2rem);
+  --linia: rgba(28, 23, 16, 0.16);
   background: var(--paper);
 }
-.r-sec p { line-height: 1.8; }
-.r-measure { max-width: 33rem; }
 
-/* ── Hero: flat honey, three things ──────────────────────── */
-
-.r-top, .r-hero { background: var(--mel); }
-.nav .r-buy-top { display: none; min-height: 2.5rem; padding: 0.35rem 1.05rem; font-size: 1.08rem; border-bottom-color: var(--tinta); }
-@media (max-width: 899px) { .nav .r-buy-top { display: inline-flex; } }
-
-.r-hero__in {
-  display: grid; gap: 2.25rem;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "head" "game" "act";
-  padding: 1.5rem 0 4rem;
-}
-.r-hero__head { grid-area: head; }
-.r-hero__game { grid-area: game; }
-.r-hero__act { grid-area: act; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-@media (min-width: 1000px) {
-  .r-hero__in {
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
-    grid-template-areas: "head game" "act game";
-    grid-template-rows: auto 1fr;
-    column-gap: clamp(3rem, 8vw, 8rem); row-gap: 3rem;
-    padding: 5rem 0 7.5rem;
-  }
-  .r-hero__act { align-self: start; }
-}
-
-.r-title { font-weight: 800; text-transform: uppercase; font-size: clamp(3.3rem, 13vw, 7rem); line-height: 0.86; letter-spacing: -0.005em; }
-.r-title span { display: block; }
-.r-sub { font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, 3vw, 1.75rem); line-height: 1.2; margin: 1.5rem 0 0; max-width: 20ch; }
-.r-by { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin: 1.25rem 0 0; color: var(--tinta-suau); line-height: 1.3; }
-.r-quiet { font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
-
-.r-hero .frame { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 34px 60px -34px rgba(74, 38, 0, 0.55); }
-.r-full { margin: 0.9rem 0 0; text-align: center; font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
-@media (min-width: 1000px) { .r-full { display: none; } }
-
-/* ── Sections: air, one idea each ────────────────────────── */
+.r-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.r-grid > * { grid-column: 1 / -1; min-width: 0; }
 
 .r-sec { padding: var(--aire) 0; }
-.r-sec--crema { background: var(--crema); }
-.r-h2 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: 0 0 1.75rem; }
-.r-note { color: var(--tinta-suau); }
-.r-sec .r-lead { font-size: clamp(1.3rem, 2.6vw, 1.6rem); line-height: 1.5; margin-bottom: 1.5rem; }
+.r-sec--cera { background: var(--cera); }
 
-/* The hook */
-.r-hook { text-align: left; }
-.r-quote { margin: 0; }
-.r-sec .r-quote p { margin: 0; font-family: var(--text); font-style: italic; font-weight: 400; font-size: clamp(2.1rem, 6vw, 4rem); line-height: 1.18; max-width: 15ch; letter-spacing: -0.01em; }
-.r-quote__more { margin: 2.25rem 0 0; max-width: 30rem; font-size: 1.15em; color: var(--tinta-suau); }
-.r-sign { margin: 1.5rem 0 0; font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
-.r-sign::before { content: ""; display: inline-block; width: 2.25rem; height: 2px; background: var(--mel-fosc); vertical-align: middle; margin-right: 0.75rem; }
-
-/* The book */
-.r-book__in { display: grid; gap: 3rem; align-items: center; }
-@media (min-width: 860px) { .r-book__in { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: clamp(4rem, 9vw, 8rem); } }
-.r-cover { margin: 0; width: min(62%, 260px); justify-self: start; position: relative; }
-@media (min-width: 860px) { .r-cover { width: 100%; justify-self: stretch; } }
-.r-cover img { width: 100%; border-radius: 2px 7px 7px 2px; box-shadow: 0 38px 50px -34px rgba(60, 35, 0, 0.6), 0 2px 5px rgba(60, 35, 0, 0.16); }
-.r-facts { list-style: none; margin: 2.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0; font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--tinta-suau); }
-.r-facts li:not(:last-child)::after { content: "/"; margin: 0 0.7rem; color: var(--mel-fosc); font-weight: 400; }
-
-/* 3 · 4 · 5 */
-.r-keys__list { list-style: none; margin: 3rem 0 3.5rem; padding: 0; display: grid; gap: 2.25rem; }
-@media (min-width: 760px) { .r-keys__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; } }
-.r-keys__list li { display: flex; align-items: baseline; gap: 1.1rem; }
-@media (min-width: 760px) { .r-keys__list li { flex-direction: column; gap: 0.5rem; } }
-.r-num { font-family: var(--display); font-weight: 400; font-size: clamp(4.5rem, 10vw, 7rem); line-height: 0.9; color: var(--mel-fosc); }
-.r-keys__label { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.1; }
-.r-keys__more { color: var(--tinta-suau); margin: 0; }
-
-/* People and bees */
-.r-bees__in { display: grid; gap: 2.5rem; align-items: center; }
-@media (min-width: 860px) { .r-bees__in { grid-template-columns: minmax(160px, 240px) minmax(0, 1fr); gap: clamp(4rem, 9vw, 8rem); } }
-.r-bees__art { width: min(40%, 180px); }
-@media (min-width: 860px) { .r-bees__art { width: 100%; } }
-
-/* The method: a quiet numbered list */
-.r-steps { list-style: none; margin: 3rem 0 0; padding: 0; max-width: 46rem; }
-.r-steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0 1.5rem; padding: 2.25rem 0; border-top: 1px solid var(--linia); }
-.r-steps li:last-child { border-bottom: 1px solid var(--linia); }
-.r-step__n {
-  display: grid; place-items: center; width: 2.6rem; height: 3rem; margin-top: 0.1rem;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: var(--mel); font-family: var(--display); font-weight: 700; font-size: 1.35rem;
+.r-page h2 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.02; letter-spacing: -0.005em;
+  margin: 0 0 1.6rem; max-width: 18ch; text-wrap: balance;
 }
-.r-steps h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.45rem, 2.6vw, 1.7rem); margin: 0.15rem 0 0.6rem; }
-.r-steps p { margin: 0; max-width: 34rem; }
+.r-sec p { font-size: clamp(1.08rem, 0.4vw + 1rem, 1.2rem); line-height: 1.72; max-width: 36rem; margin: 0 0 1.1rem; }
+.r-sec .r-lead { font-size: clamp(1.28rem, 1.2vw + 0.95rem, 1.55rem); line-height: 1.5; margin-bottom: 1.4rem; }
+.r-sec .r-note { color: var(--tinta-suau); font-size: 1.02rem; }
+.r-link { font-family: var(--display); font-weight: 600; font-size: 1.2rem; text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
 
-/* Buy: light, the covers do the talking */
-.r-buy__intro { color: var(--tinta-suau); margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
-.r-rating { font-family: var(--display); font-weight: 600; color: var(--tinta); white-space: nowrap; }
+/* ── Header and hero: flat honey, the title and the game ───── */
+
+.r-top, .r-hero { background: var(--mel); }
+
+.r-hero__in {
+  display: grid; gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "text" "game" "cta";
+  padding: 1.25rem 0 3.5rem;
+}
+.r-hero__text { grid-area: text; }
+.r-hero__game { grid-area: game; }
+.r-hero__cta { grid-area: cta; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin: 0; }
+.r-hero__cta .btn { min-height: 3rem; padding: 0.5rem 1.5rem; font-size: 1.2rem; }
+
+.r-title { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(3.6rem, 15vw, 8.4rem); line-height: 0.86; letter-spacing: -0.005em; margin: 0; }
+.r-title span { display: block; }
+.r-sub { font-family: var(--display); font-weight: 400; font-size: clamp(1.35rem, 3.2vw, 2.05rem); line-height: 1.14; margin: 1.4rem 0 0; max-width: 21ch; }
+.r-by { font-family: var(--display); font-weight: 600; font-size: 1.3rem; color: var(--tinta-suau); margin: 1rem 0 0; }
+
+.r-hero .frame { max-width: 28.5rem; margin-inline: auto; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 34px 60px -34px rgba(74, 38, 0, 0.55); }
+.r-full { margin: 0.9rem 0 0; text-align: center; font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+
+@media (min-width: 1000px) {
+  .r-hero__in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28.5rem);
+    grid-template-areas: "text game" "cta game";
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(3rem, 8vw, 8rem); row-gap: 2.5rem;
+    padding: 2.5rem 0 3.25rem;
+  }
+  .r-hero__text { align-self: end; }
+  .r-hero__cta { align-self: start; }
+  .r-full { display: none; }
+}
+
+/* ── The hook: her sentence, as big as the title ───────────── */
+
+.r-hook { padding-top: clamp(3.25rem, 6vw, 4.5rem); }
+.r-quote { margin: 0; }
+.r-sec .r-quote p {
+  font-family: var(--text); font-style: italic; font-weight: 400;
+  font-size: clamp(2.4rem, 6.6vw, 5.3rem); line-height: 1.08; letter-spacing: -0.018em;
+  max-width: 13ch; margin: 0; text-wrap: balance;
+}
+.r-hook__more { margin-top: 2.2rem; }
+.r-hook__more p { color: var(--tinta-suau); }
+.r-sec .r-sign { margin: 1.4rem 0 0; font-family: var(--display); font-weight: 600; font-size: 1.25rem; color: var(--tinta); }
+.r-sign::before { content: ""; display: inline-block; width: 2.5rem; height: 2px; background: var(--mel-fosc); vertical-align: middle; margin-right: 0.8rem; }
+@media (min-width: 900px) {
+  .r-quote { grid-column: 1 / span 8; }
+  .r-hook__more { grid-column: 9 / -1; align-self: end; margin: 0 0 0.6rem; }
+}
+
+/* ── The book ──────────────────────────────────────────────── */
+
+.r-book { padding-top: 0; }
+.r-cover { margin: 0 0 3rem; width: min(68%, 300px); }
+.r-cover img { display: block; width: 100%; height: auto; border-radius: 2px 8px 8px 2px; box-shadow: 0 44px 60px -38px rgba(60, 35, 0, 0.6), 0 2px 6px rgba(60, 35, 0, 0.14); }
+.r-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 2rem; margin: 2.4rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--linia); max-width: 36rem; }
+.r-facts dt { font-family: var(--display); font-weight: 600; font-size: 1rem; color: var(--tinta-suau); }
+.r-facts dd { margin: 0.1rem 0 0; font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+@media (min-width: 900px) {
+  .r-book .r-grid { align-items: center; }
+  .r-cover { grid-column: 1 / span 4; width: 100%; margin: 0; }
+  .r-book__text { grid-column: 6 / -1; }
+}
+
+/* ── 3 · 4 · 5: the honey band ─────────────────────────────── */
+
+.r-keys { background: var(--mel); }
+.r-keys__list { list-style: none; margin: 2.8rem 0 0; padding: 0; display: grid; gap: 2rem; }
+.r-keys__list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: 1.25rem; }
+.r-num { font-family: var(--display); font-weight: 800; font-size: clamp(6rem, 15vw, 11.5rem); line-height: 0.78; letter-spacing: -0.02em; }
+.r-keys__label { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.05; }
+.r-sec .r-keys__more { margin: 3.4rem 0 0; font-size: clamp(1.2rem, 1vw + 0.95rem, 1.45rem); line-height: 1.55; max-width: 44rem; }
+@media (min-width: 800px) {
+  .r-keys__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .r-keys__list li { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.1rem; padding: 0 clamp(1.5rem, 3vw, 2.5rem); border-left: 2px solid rgba(28, 23, 16, 0.18); }
+  .r-keys__list li:first-child { padding-left: 0; border-left: 0; }
+}
+
+/* ── The method: four steps, two by two ────────────────────── */
+
+.r-method__intro { color: var(--tinta-suau); }
+.r-steps { list-style: none; margin: 3.2rem 0 0; padding: 0; display: grid; gap: 2.6rem; }
+.r-steps li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); column-gap: 1.3rem; padding-top: 1.8rem; border-top: 1px solid var(--linia); }
+.r-hex {
+  grid-row: span 2; display: grid; place-items: center; width: 3rem; height: 3.4rem;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--mel); font-family: var(--display); font-weight: 800; font-size: 1.5rem; padding-top: 0.1rem;
+}
+.r-steps h3 { font-family: var(--display); font-weight: 700; font-size: clamp(1.55rem, 2.4vw, 1.95rem); line-height: 1.08; margin: 0.3rem 0 0.7rem; }
+.r-sec .r-steps p { margin: 0; }
+@media (min-width: 800px) { .r-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.6rem clamp(3rem, 7vw, 6.5rem); } }
+
+/* ── A book to do: a worksheet on the table ────────────────── */
+
+.r-sheet { margin: 3.5rem 0 0; justify-self: center; width: min(100%, 23rem); }
+.r-sheet__page {
+  position: relative; background: #fff; border-radius: 6px; padding: 2.2rem 2.1rem 2.4rem;
+  box-shadow: 0 34px 50px -30px rgba(60, 35, 0, 0.45), 0 1px 3px rgba(60, 35, 0, 0.12);
+  transform: rotate(-2.4deg);
+}
+.r-sheet__page::before { content: ""; position: absolute; top: -0.85rem; left: 50%; width: 6.5rem; height: 1.7rem; background: rgba(242, 185, 75, 0.8); transform: translateX(-50%) rotate(2.5deg); }
+.r-sec .r-sheet__title { font-family: var(--display); font-weight: 800; font-size: 2.2rem; line-height: 1; margin: 0; }
+.r-sec .r-sheet__sub { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--tinta-suau); margin: 0.35rem 0 0; }
+.r-sheet ul { list-style: none; margin: 1.3rem 0 0; padding: 0; }
+.r-sheet li { display: flex; align-items: center; gap: 0.95rem; padding: 0.8rem 0; border-bottom: 1.5px solid #EDE3CC; font-family: var(--display); font-weight: 600; font-size: 1.3rem; }
+.r-sheet li i { position: relative; flex: none; width: 1.45rem; height: 1.65rem; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #E6DAC0; }
+.r-sheet li i::after { content: ""; position: absolute; inset: 2px; clip-path: inherit; background: #fff; }
+.r-sheet li.is-done i { background: var(--mel); }
+.r-sheet li.is-done i::after { inset: 0.42rem 0.47rem 0.55rem; background: none; clip-path: none; border: solid var(--tinta); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); height: 0.45rem; }
+.r-sheet li.is-done { color: var(--tinta-suau); text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: rgba(91, 74, 51, 0.5); }
+@media (min-width: 900px) {
+  .r-do .r-grid { align-items: center; }
+  .r-do__text { grid-column: 1 / span 6; }
+  .r-sheet { grid-column: 8 / -1; margin: 0; }
+}
+
+/* ── People and bees ───────────────────────────────────────── */
+
+.r-bees__art { margin: 0 0 2rem; width: min(70%, 280px); }
+.r-bees__art svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (min-width: 900px) {
+  .r-bees .r-grid { align-items: center; }
+  .r-bees__art { grid-column: 1 / span 4; width: 100%; max-width: 380px; margin: 0; }
+  .r-bees__text { grid-column: 6 / -1; }
+}
+
+/* ── The author ────────────────────────────────────────────── */
+
+.r-page .r-author__name { font-weight: 800; font-size: clamp(3.2rem, 8.5vw, 6.6rem); line-height: 0.9; text-transform: uppercase; margin-bottom: 2rem; }
+@media (min-width: 900px) {
+  .r-author__name { grid-column: 1 / span 5; }
+  .r-author__text { grid-column: 6 / -1; }
+}
+
+/* ── Buy: the three covers ─────────────────────────────────── */
+
+.r-buy__intro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; color: var(--tinta-suau); }
+.r-rating { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--tinta); white-space: nowrap; }
 .r-rating .stars { margin-right: 0.35rem; }
-.r-editions { list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; gap: 3rem 2.5rem; }
-@media (min-width: 760px) { .r-editions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); } }
-.r-editions li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 1.4rem; align-items: start; }
-@media (min-width: 760px) { .r-editions li { grid-template-columns: minmax(0, 1fr); } }
-.r-editions img { width: 100%; max-width: 12rem; border-radius: 2px 6px 6px 2px; box-shadow: 0 22px 30px -22px rgba(60, 35, 0, 0.7), 0 1px 3px rgba(60, 35, 0, 0.15); grid-row: span 3; }
-@media (min-width: 760px) { .r-editions img { margin-bottom: 1.6rem; } }
-.r-editions h3 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; margin: 0 0 0.15rem; }
-.r-sec .r-ed__lang { font-family: var(--display); font-weight: 600; font-size: 1.05rem; color: var(--tinta-suau); margin: 0 0 0.9rem; line-height: 1.3; }
-.r-ed__buy { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
-.r-ed__buy .btn { min-height: 2.6rem; font-size: 1.1rem; padding: 0.4rem 1.15rem; }
+.r-editions { list-style: none; margin: 3.2rem 0 0; padding: 0; display: grid; gap: 2.6rem; }
+.r-editions li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.4rem; align-items: start; }
+.r-editions img { display: block; width: 100%; height: auto; grid-row: span 3; border-radius: 2px 6px 6px 2px; box-shadow: 0 26px 34px -24px rgba(60, 35, 0, 0.65), 0 1px 3px rgba(60, 35, 0, 0.15); }
+.r-editions h3 { font-family: var(--display); font-weight: 700; font-size: 1.7rem; line-height: 1.1; margin: 0 0 0.15rem; }
+.r-sec .r-ed__lang { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--tinta-suau); margin: 0 0 0.9rem; line-height: 1.3; }
+.r-sec .r-ed__buy { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+.r-ed__buy .btn { min-height: 2.7rem; font-size: 1.12rem; padding: 0.4rem 1.2rem; }
+@media (min-width: 760px) {
+  .r-editions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4.5rem); }
+  .r-editions li { grid-template-columns: minmax(0, 1fr); }
+  .r-editions img { max-width: 15.5rem; margin-bottom: 1.6rem; }
+}
 
-/* Foot: the one other hive on the page */
+/* ── Foot: the other hive on the page ──────────────────────── */
+
 .r-foot { background: var(--mel) var(--comb); background-size: 52px 90px; padding: 4.5rem 0 3rem; }
 .r-foot__in { display: grid; gap: 1.25rem; justify-items: start; }
 .r-foot .brand { font-size: 1.5rem; }
 .r-foot .brand img { width: 3rem; }
+.r-foot .brand span { display: inline; }
 .r-foot__mail { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.3; }
 .r-foot__small { margin: 1.5rem 0 0; font-size: 0.85rem; line-height: 1.6; color: var(--tinta-suau); max-width: 44rem; }

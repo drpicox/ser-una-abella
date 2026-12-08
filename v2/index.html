@@ -23,17 +23,18 @@
   <div class="wrap top__in">
     <a class="brand" href="./"><img src="../assets/img/abella.svg" alt="" width="120" height="100"><span>Ser una abella</span></a>
     <div class="nav">
-      <nav class="nav__links" aria-label="Seccions"><a href="#llibre">El llibre</a><a href="#metode">El mètode</a><a href="#autora">L'autora</a></nav>
-      <a class="btn btn--ink r-buy-top" href="#compra">Compra'l</a>
+      <nav class="nav__links" aria-label="Seccions"><a href="#llibre">El llibre</a><a href="#metode">El mètode</a><a href="#autora">L’autora</a></nav>
+      <a class="btn btn--ink nav__buy" href="#compra">Compra’l</a>
       <nav class="langs" aria-label="Idioma"><span aria-current="true" lang="ca" title="Català">CA</span><a href="../es/" hreflang="es" lang="es" title="Castellano">ES</a><a href="../en/" hreflang="en" lang="en" title="English">EN</a></nav>
     </div>
   </div>
 </header>
 
 <main id="contingut">
+
 <div class="r-hero">
   <section class="wrap r-hero__in" aria-labelledby="titol">
-    <div class="r-hero__head">
+    <div class="r-hero__text">
       <h1 class="r-title" id="titol"><span>Ser</span> <span>una</span> <span>abella</span></h1>
       <p class="r-sub">Estratègies i exercicis per endreçar el teu rusc</p>
       <p class="r-by">Gemma Grau</p>
@@ -44,93 +45,118 @@
       </div>
       <p class="r-full"><a href="../joc/">Obre el joc a pantalla completa</a></p>
     </div>
-    <p class="r-hero__act"><a class="btn btn--ink" href="#compra">Compra el llibre</a> <a class="r-quiet" href="#llibre">Què hi trobaràs</a></p>
+    <p class="r-hero__cta"><a class="btn btn--ink" href="#compra">Compra el llibre</a> <a class="r-link" href="#llibre">Què hi trobaràs</a></p>
   </section>
 </div>
 
-<section class="r-sec r-hook" aria-label="L'autora, en una frase">
-  <div class="wrap">
-    <blockquote class="r-quote">
-      <p>Hi ha persones que neixen endreçades. Jo&nbsp;no.</p>
-    </blockquote>
-    <p class="r-quote__more">Tanmateix, per fi he aconseguit mantenir l'ordre dins el meu rusc. Vols saber el meu secret?</p>
-    <p class="r-sign">Gemma Grau</p>
+<section class="r-sec r-hook" aria-label="La Gemma, en una frase">
+  <div class="wrap r-grid">
+    <blockquote class="r-quote"><p>Hi ha persones que neixen endreçades. Jo&nbsp;no.</p></blockquote>
+    <div class="r-hook__more">
+      <p>Tanmateix, per fi he aconseguit mantenir l’ordre dins el meu rusc. Vols saber el meu secret?</p>
+      <p class="r-sign">Gemma Grau</p>
+    </div>
   </div>
 </section>
 
 <section class="r-sec r-book" id="llibre" aria-labelledby="llibre-t">
-  <div class="wrap r-book__in">
+  <div class="wrap r-grid">
     <figure class="r-cover"><img src="../assets/img/llibre-ca.jpg" width="348" height="500" alt="Portada del llibre Ser una abella, de Gemma Grau: fons groc de bresca, el títol en lletres negres i una abella" loading="lazy"></figure>
-    <div class="r-measure">
-      <h2 class="r-h2" id="llibre-t">Endreça la teva casa, endreça la teva vida</h2>
-      <p>Aquest llibre també es podria dir així. Però la metàfora de l'abella aporta una mirada diferent a totes aquelles idees sobre l'ordre que encara et costa aplicar.</p>
-      <p>A dins hi trobaràs consells de sempre, el millor de la màgia japonesa, la calidesa de les <i lang="en">home-makers</i> americanes i, sobretot, l'estructura del mètode de l'abella, amb moltes estratègies, exercicis pràctics i plantilles per completar.</p>
-      <ul class="r-facts">
-        <li>205 pàgines</li>
-        <li>Paper i Kindle</li>
-        <li>Català, castellà i anglès</li>
-        <li>Il·lustracions de Mariona Grau</li>
-      </ul>
+    <div class="r-book__text">
+      <h2 id="llibre-t">Endreça la teva casa, endreça la teva vida</h2>
+      <p class="r-lead">Aquest llibre també es podria dir així. Però la metàfora de l’abella aporta una mirada diferent a totes aquelles idees sobre l’ordre que encara et costa aplicar.</p>
+      <p>A dins hi trobaràs consells de sempre, el millor de la màgia japonesa, la calidesa de les <i lang="en">home-makers</i> americanes i, sobretot, l’estructura del mètode de l’abella, amb moltes estratègies, exercicis pràctics i plantilles per completar.</p>
+      <dl class="r-facts">
+        <div><dt>Pàgines</dt><dd>205</dd></div>
+        <div><dt>Format</dt><dd>Paper i Kindle</dd></div>
+        <div><dt>Idiomes</dt><dd>Català, castellà i anglès</dd></div>
+        <div><dt>Il·lustracions</dt><dd>Mariona Grau</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="r-sec r-sec--crema r-keys" aria-labelledby="keys-t">
+<section class="r-sec r-keys" aria-labelledby="keys-t">
   <div class="wrap">
-    <h2 class="r-h2" id="keys-t">Què hi descobriràs</h2>
+    <h2 id="keys-t">Què hi descobriràs</h2>
     <ul class="r-keys__list">
       <li><span class="r-num" aria-hidden="true">3</span><span class="r-keys__label"><span class="visually-hidden">3 </span>causes del desordre</span></li>
-      <li><span class="r-num" aria-hidden="true">4</span><span class="r-keys__label"><span class="visually-hidden">4 </span>pilars de l'ordre</span></li>
+      <li><span class="r-num" aria-hidden="true">4</span><span class="r-keys__label"><span class="visually-hidden">4 </span>pilars de l’ordre</span></li>
       <li><span class="r-num" aria-hidden="true">5</span><span class="r-keys__label"><span class="visually-hidden">5 </span>criteris de selecció</span></li>
     </ul>
-    <p class="r-keys__more r-measure">I una manera diferent de doblegar la roba. Conserva només allò que t'agrada i utilitzes, envolta't de les coses boniques que et fan feliç i aplica petits canvis que, amb el temps, faran una gran diferència.</p>
-  </div>
-</section>
-
-<section class="r-sec r-do" aria-labelledby="fer-t">
-  <div class="wrap"><div class="r-measure">
-    <h2 class="r-h2" id="fer-t">Un llibre per fer, no només per llegir</h2>
-    <p>Cada secció té exercicis per reflexionar sobre el que has llegit i fitxes de treball per aplicar les estratègies. En paper hi tens espai per fer els exercicis i omplir les plantilles directament al llibre, i il·lustracions per pintar.</p>
-    <p class="r-note">En digital, et recomanem un quadern a part per copiar-hi els exercicis i les fitxes.</p>
-  </div></div>
-</section>
-
-<section class="r-sec r-sec--crema r-bees" aria-labelledby="bees-t">
-  <div class="wrap r-bees__in">
-    <img class="r-bees__art" src="../assets/img/abella.svg" alt="" width="120" height="100" loading="lazy">
-    <div class="r-measure">
-      <h2 class="r-h2" id="bees-t">Sobre les persones i les abelles</h2>
-      <p class="r-lead">Jo no soc una abella i, quan acabis de llegir aquest llibre, tu tampoc ho seràs.</p>
-      <p>Tanmateix, m'agrada comparar les abelles, que volen de flor en flor i fan mel, amb les persones que mantenen el seu rusc ordenat i net. Això els permet viure amb més tranquil·litat i dedicar-se a altres activitats.</p>
-      <p>L'abella és, doncs, una metàfora de ser ordenat, de tenir bons hàbits i d'aconseguir una vida més plena.</p>
-    </div>
+    <p class="r-keys__more">I una manera diferent de doblegar la roba. Conserva només allò que t’agrada i utilitzes, envolta’t de les coses boniques que et fan feliç i aplica petits canvis que, amb el temps, faran una gran diferència.</p>
   </div>
 </section>
 
 <section class="r-sec r-method" id="metode" aria-labelledby="metode-t">
   <div class="wrap">
-    <h2 class="r-h2" id="metode-t">Habilitats necessàries per ser una abella</h2>
+    <h2 id="metode-t">Habilitats necessàries per ser una abella</h2>
+    <p class="r-lead r-method__intro">El mètode del llibre, en quatre passos.</p>
     <ol class="r-steps">
-      <li><span class="r-step__n" aria-hidden="true">1</span><div><h3>Entendre l'ordre i el desordre</h3><p>Exercicis per reflexionar sobre els motius del desordre i sobre com aconseguir l'ordre, entendre la teva relació amb els objectes i analitzar les creences que t'impedeixen acomiadar-te d'alguns.</p></div></li>
-      <li><span class="r-step__n" aria-hidden="true">2</span><div><h3>Crear l'ordre al teu rusc</h3><p>Sessions d'ordenació organitzades per estança i tipus d'objecte. Per a cada zona de la casa, una llista d'estratègies i una plantilla de seguiment.</p></div></li>
-      <li><span class="r-step__n" aria-hidden="true">3</span><div><h3>Crear nous hàbits</h3><p>Ser ordenat també vol dir tenir bons hàbits i mantenir-los. Identifica quines tasques necessita el teu rusc i cada quant, i troba el millor moment per fer-les fins que siguin un hàbit.</p></div></li>
-      <li><span class="r-step__n" aria-hidden="true">4</span><div><h3>Aprendre a fer mel</h3><p>Amb l'exercici de la roda de la vida analitzaràs cada àmbit vital i definiràs objectius per aconseguir la vida que vols i avançar en tot el que et proposis.</p></div></li>
+      <li><span class="r-hex" aria-hidden="true">1</span><h3>Entendre l’ordre i el desordre</h3><p>Exercicis per reflexionar sobre els motius del desordre i sobre com aconseguir l’ordre, entendre la teva relació amb els objectes i analitzar les creences que t’impedeixen acomiadar-te d’alguns.</p></li>
+      <li><span class="r-hex" aria-hidden="true">2</span><h3>Crear l’ordre al teu rusc</h3><p>Sessions d’ordenació organitzades per estança i tipus d’objecte. Per a cada zona de la casa, una llista d’estratègies i una plantilla de seguiment.</p></li>
+      <li><span class="r-hex" aria-hidden="true">3</span><h3>Crear nous hàbits</h3><p>Ser ordenat també vol dir tenir bons hàbits i mantenir-los. Identifica quines tasques necessita el teu rusc i cada quant, i troba el millor moment per fer-les fins que siguin un hàbit.</p></li>
+      <li><span class="r-hex" aria-hidden="true">4</span><h3>Aprendre a fer mel</h3><p>Amb l’exercici de la roda de la vida analitzaràs cada àmbit vital i definiràs objectius per aconseguir la vida que vols i avançar en tot el que et proposis.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="r-sec r-sec--crema r-author" id="autora" aria-labelledby="autora-t">
-  <div class="wrap"><div class="r-measure">
-    <h2 class="r-h2" id="autora-t">Gemma Grau</h2>
-    <p>La Gemma és una gran entusiasta de la millora contínua. Fa més de quinze anys que es dedica a la gestió de projectes informàtics: analitza processos de negoci per millorar-los amb reenginyeria de processos i desenvolupament d'aplicacions.</p>
-    <p>Aplicar aquesta mateixa mirada a l'ordre i a les tasques de casa l'ha portat a provar mètodes i estratègies diversos per millorar els processos domèstics i, a més, a explicar a altres persones com fer-ho.</p>
-    <p class="r-note">Les il·lustracions del llibre són de Mariona Grau.</p>
-  </div></div>
+<section class="r-sec r-sec--cera r-do" aria-labelledby="fer-t">
+  <div class="wrap r-grid">
+    <div class="r-do__text">
+      <h2 id="fer-t">Un llibre per fer, no només per llegir</h2>
+      <p class="r-lead">Cada secció té exercicis per reflexionar sobre el que has llegit i fitxes de treball per aplicar les estratègies.</p>
+      <p>En paper hi tens espai per fer els exercicis i omplir les plantilles directament al llibre, i il·lustracions per pintar.</p>
+      <p class="r-note">En digital, et recomanem un quadern a part per copiar-hi els exercicis i les fitxes.</p>
+    </div>
+    <figure class="r-sheet" aria-hidden="true">
+      <div class="r-sheet__page">
+        <p class="r-sheet__title">L’armari</p>
+        <p class="r-sheet__sub">Plantilla de seguiment</p>
+        <ul>
+          <li class="is-done"><i></i>Mitjons</li>
+          <li class="is-done"><i></i>Samarretes</li>
+          <li class="is-done"><i></i>Texans</li>
+          <li><i></i>Bufandes i guants</li>
+          <li><i></i>Sabates</li>
+        </ul>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="r-sec r-bees" aria-labelledby="bees-t">
+  <div class="wrap r-grid">
+    <figure class="r-bees__art" aria-hidden="true">
+      <svg viewBox="0 0 340 300" role="presentation">
+        <path d="M14 286 C 56 226, 16 168, 86 150 C 146 136, 160 206, 116 212 C 76 218, 88 146, 150 120" fill="none" stroke="#C98716" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 11"/>
+        <image href="../assets/img/abella.svg" x="122" y="6" width="218" height="182"/>
+      </svg>
+    </figure>
+    <div class="r-bees__text">
+      <h2 id="bees-t">Sobre les persones i les abelles</h2>
+      <p class="r-lead">Jo no soc una abella i, quan acabis de llegir aquest llibre, tu tampoc ho seràs.</p>
+      <p>Tanmateix, m’agrada comparar les abelles, que volen de flor en flor i fan mel, amb les persones que mantenen el seu rusc ordenat i net. Això els permet viure amb més tranquil·litat i dedicar-se a altres activitats.</p>
+      <p>L’abella és, doncs, una metàfora de ser ordenat, de tenir bons hàbits i d’aconseguir una vida més plena.</p>
+    </div>
+  </div>
+</section>
+
+<section class="r-sec r-sec--cera r-author" id="autora" aria-labelledby="autora-t">
+  <div class="wrap r-grid">
+    <h2 class="r-author__name" id="autora-t">Gemma Grau</h2>
+    <div class="r-author__text">
+      <p class="r-lead">La Gemma és una gran entusiasta de la millora contínua.</p>
+      <p>Fa més de quinze anys que es dedica a la gestió de projectes informàtics: analitza processos de negoci per millorar-los amb reenginyeria de processos i desenvolupament d’aplicacions.</p>
+      <p>Aplicar aquesta mateixa mirada a l’ordre i a les tasques de casa l’ha portat a provar mètodes i estratègies diversos per millorar els processos domèstics i, a més, a explicar a altres persones com fer-ho.</p>
+      <p class="r-note">Les il·lustracions del llibre són de Mariona Grau.</p>
+    </div>
+  </div>
 </section>
 
 <section class="r-sec r-buy" id="compra" aria-labelledby="compra-t">
   <div class="wrap">
-    <h2 class="r-h2" id="compra-t">Compra'l</h2>
+    <h2 id="compra-t">Compra’l</h2>
     <p class="r-buy__intro">A Amazon, en català, en castellà i en anglès. <span class="r-rating"><span class="stars" role="img" aria-label="Valoració mitjana: 4,5 de 5">★★★★★</span> 4,5 de 5</span></p>
     <ul class="r-editions">
       <li lang="ca">
